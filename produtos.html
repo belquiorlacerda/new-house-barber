@@ -74,78 +74,10 @@
      com a mesma altura. auto-fit encaixa mais colunas no desktop/tablet e
      1 coluna em telas estreitas de mobile, sem apertar os cards. */
   .produtos-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:22px; }
-  .produto-card { background:#FFFFFF; border:1px solid #C9A227; overflow:hidden; display:flex; flex-direction:column; transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease; animation:bf-glow 2.6s ease-in-out infinite; }
+  .produto-card { background:#FFFFFF; border:1px solid #E4E4E2; overflow:hidden; display:flex; flex-direction:column; transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
   .produto-card:hover { transform:translateY(-5px); border-color:#C9A227; box-shadow:0 16px 34px -20px rgba(0,0,0,0.33); }
   .produto-photo { position:relative; aspect-ratio:4/5; overflow:hidden; background:#F2F2F0; }
   .produto-photo img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
-  .produto-badge-bf { position:absolute; top:10px; left:10px; z-index:2; background:#141414; color:#C9A227; font-family:'Oswald',sans-serif; font-weight:700; font-size:10px; letter-spacing:1.2px; text-transform:uppercase; padding:5px 10px; border:1px solid #C9A227; }
-
-  /* Faixa Black Friday no topo: texto deslizando em loop continuo. */
-  .bf-ribbon-track {
-    display:flex; align-items:center; gap:48px; white-space:nowrap;
-    padding:9px 0; width:max-content;
-    animation:bf-marquee 22s linear infinite;
-  }
-  .bf-ribbon-track span {
-    font-family:'Oswald',sans-serif; font-weight:600; font-size:12px; letter-spacing:2px;
-    text-transform:uppercase; color:#E9CE83; display:inline-flex; align-items:center; gap:48px;
-  }
-  @keyframes bf-marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) { .bf-ribbon-track { animation:none; } }
-
-  /* Banner principal da Black Friday (na grade de produtos): brilho pulsante
-     na borda, para chamar atencao sem poluir o layout. */
-  .bf-banner-glow { animation:bf-glow 2.6s ease-in-out infinite; }
-  @keyframes bf-glow {
-    0%, 100% { box-shadow:0 0 0 1px rgba(201,162,39,.35), 0 0 22px rgba(201,162,39,.12); }
-    50% { box-shadow:0 0 0 1px rgba(201,162,39,.75), 0 0 34px rgba(201,162,39,.3); }
-  }
-  @media (prefers-reduced-motion: reduce) { .bf-banner-glow { animation:none; box-shadow:0 0 0 1px rgba(201,162,39,.5); } }
-  .produto-card, .mini-promo { animation:bf-glow 2.6s ease-in-out infinite; }
-  @media (prefers-reduced-motion: reduce) {
-    .produto-card, .mini-promo { animation:none; box-shadow:0 0 0 1px rgba(201,162,39,.5); }
-  }
-
-  /* Brilho passando (shine sweep) nos botoes e banner de Black Friday —
-     em TODOS os botoes de produto, nao so os com selo Black Friday, para
-     dar vida a pagina inteira sem poluir o layout. */
-  .bf-shine, .produto-btn, .mini-promo-btn, .bf-banner-glow {
-    position:relative; overflow:hidden;
-  }
-  .bf-shine::after, .produto-btn::after, .mini-promo-btn::after, .bf-banner-glow::after {
-    content:''; position:absolute; top:0; left:0; width:30%; height:100%;
-    background:linear-gradient(120deg, transparent, rgba(255,255,255,.65), transparent);
-    transform:translateX(-250%) skewX(-20deg);
-    animation:bf-shine 3.4s ease-in-out infinite;
-    pointer-events:none;
-  }
-  .bf-banner-glow::after { animation-duration:4s; }
-  .mini-promo-btn::after { animation-duration:2.8s; }
-  @keyframes bf-shine {
-    0%, 15% { transform:translateX(-250%) skewX(-20deg); }
-    55%, 100% { transform:translateX(450%) skewX(-20deg); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .bf-shine::after, .produto-btn::after, .mini-promo-btn::after, .bf-banner-glow::after { animation:none; display:none; }
-  }
-
-  /* Brilho suave nos selos "Black Friday" — mais largo, mais fraco e
-     desfocado (sem a aresta reta que parecia um risco branco). */
-  .produto-badge-bf, .mini-promo-badge { position:relative; overflow:hidden; }
-  .produto-badge-bf::after, .mini-promo-badge::after {
-    content:''; position:absolute; top:0; left:0; width:60%; height:100%;
-    background:linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent);
-    transform:translateX(-170%);
-    animation:bf-shine-soft 3.4s ease-in-out infinite;
-    pointer-events:none; filter:blur(3px);
-  }
-  @keyframes bf-shine-soft {
-    0%, 20% { transform:translateX(-170%); }
-    60%, 100% { transform:translateX(220%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .produto-badge-bf::after, .mini-promo-badge::after { animation:none; display:none; }
-  }
   .produto-info { padding:18px 18px 22px; flex:1; }
   .produto-nome { font-family:'Oswald',sans-serif; font-weight:600; font-size:15px; letter-spacing:1px; text-transform:uppercase; color:#141414; }
   .produto-marca { font-family:'Oswald',sans-serif; font-size:10.5px; letter-spacing:1.8px; text-transform:uppercase; color:#A9812F; margin-top:4px; }
@@ -153,8 +85,6 @@
   .produto-btn, .produto-btn:hover, .produto-btn:visited { color:#FFFFFF; }
   .produto-btn { display:block; text-align:center; margin-top:14px; font-family:'Oswald',sans-serif; font-weight:600; font-size:11.5px; letter-spacing:1.3px; text-transform:uppercase; padding:11px; background:#141414; transition:background .3s ease; }
   .produto-btn:hover { background:#C9A227; }
-  .produto-card:has(.produto-badge-bf) .produto-btn, .produto-card:has(.produto-badge-bf) .produto-btn:visited { background:#C9A227; color:#1A1508; }
-  .produto-card:has(.produto-badge-bf) .produto-btn:hover { background:#141414; color:#C9A227; }
   .produto-preco-cat { font-family:'Oswald',sans-serif; font-weight:700; font-size:17px; color:#141414; margin-top:10px; }
   .produto-preco { display:flex; align-items:baseline; gap:9px; margin-top:10px; }
   .produto-preco-de { font-family:'Barlow',sans-serif; font-size:13px; color:#A9A9A7; text-decoration:line-through; }
@@ -179,15 +109,15 @@
     .produto-btn { font-size:7px; letter-spacing:0.3px; padding:6px 2px; margin-top:7px; line-height:1.3; }
   }
 
-  /* ===== Mini hero: vitrine automática Black Friday =====
-     Monta as telas em JS a partir dos próprios cards do catálogo que têm
-     o selo Black Friday — nenhuma lista é mantida manualmente aqui. Troca
-     a cada 2s com fade suave; pausa em hover/foco e com
+  /* ===== Mini hero: vitrine automática de promoções =====
+     Monta as telas em JS a partir dos próprios cards do catálogo (produtos
+     com preço DE/POR) — nenhuma lista de promoções é mantida manualmente
+     aqui. Troca a cada 2s com fade suave; pausa em hover/foco e com
      prefers-reduced-motion. */
-  .intro-flex { display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap; position:relative; z-index:1; }
+  .intro-flex { display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap; }
   .intro-text { min-width:0; flex:1 1 380px; }
   .mini-promo-wrap { flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:14px; }
-  .mini-promo { position:relative; width:260px; max-width:100%; aspect-ratio:3/4; border:1px solid #C9A227; background:#FFFFFF; overflow:hidden; box-shadow:0 20px 40px -24px rgba(0,0,0,0.25); }
+  .mini-promo { position:relative; width:260px; max-width:100%; aspect-ratio:3/4; border:1px solid #E4E4E2; background:#FFFFFF; overflow:hidden; box-shadow:0 20px 40px -24px rgba(0,0,0,0.25); }
   .mini-promo-slide { position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .6s ease; display:flex; flex-direction:column; }
   .mini-promo-slide.active { opacity:1; pointer-events:auto; }
   .mini-promo-photo { position:relative; flex:1 1 auto; overflow:hidden; background:#F2F2F0; }
@@ -196,7 +126,7 @@
   .mini-promo-info { padding:14px 16px 16px; background:#FFFFFF; }
   .mini-promo-nome { font-family:'Oswald',sans-serif; font-weight:600; font-size:14px; letter-spacing:0.5px; text-transform:uppercase; color:#141414; }
   .mini-promo-marca { font-family:'Oswald',sans-serif; font-size:10px; letter-spacing:1.6px; text-transform:uppercase; color:#A9812F; margin-top:3px; }
-  .mini-promo-preco { display:flex; align-items:baseline; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  .mini-promo-preco { display:flex; align-items:baseline; gap:8px; margin-top:8px; }
   .mini-promo-de { font-family:'Barlow',sans-serif; font-size:12px; color:#A9A9A7; text-decoration:line-through; }
   .mini-promo-por { font-family:'Oswald',sans-serif; font-weight:700; font-size:17px; color:#A9812F; }
   .mini-promo-btn, .mini-promo-btn:hover, .mini-promo-btn:visited { color:#FFFFFF; }
@@ -243,10 +173,6 @@
     .mini-promo-dots { gap:8px; }
     .mini-promo-dot { width:8px; height:8px; }
   }
-  /* Fundo da seção de intro: arte de Black Friday bem esmaecida (clarinha),
-     cobrindo toda a área branca atrás do título e do mini hero. */
-  .intro-bf-bg { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
-  .intro-bf-bg img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; opacity:0.1; }
 
   /* ===== Transição de página (cortina) entre as páginas internas =====
      Mesmo efeito já usado entre a Home e a Escola de Barbeiros: painel
@@ -270,20 +196,6 @@
 <body>
 <div style="background:#FFFFFF;">
   <div class="pt-overlay" aria-hidden="true"></div>
-
-  <!-- ===== FAIXA BLACK FRIDAY ===== -->
-  <div class="bf-ribbon" style="background:#0C0C0C; overflow:hidden; position:relative;">
-    <div class="bf-ribbon-track">
-      <span>★ BLACK FRIDAY NEW HOUSE</span>
-      <span>ATÉ 30% OFF EM JORU &amp; YGGI</span>
-      <span>★ BLACK FRIDAY NEW HOUSE</span>
-      <span>ATÉ 30% OFF EM JORU &amp; YGGI</span>
-      <span>★ BLACK FRIDAY NEW HOUSE</span>
-      <span>ATÉ 30% OFF EM JORU &amp; YGGI</span>
-      <span>★ BLACK FRIDAY NEW HOUSE</span>
-      <span>ATÉ 30% OFF EM JORU &amp; YGGI</span>
-    </div>
-  </div>
 
   <!-- ===== HEADER ===== -->
   <header id="topo" style="background:#FFFFFF; border-bottom:1px solid #E4E4E2;">
@@ -314,9 +226,8 @@
   </header>
 
   <!-- ===== INTRO ===== -->
-  <section class="reveal" style="background:#F7F7F5; border-bottom:1px solid #E4E4E2; position:relative; overflow:hidden;">
-    <div class="intro-bf-bg"><img src="assets/produtos-intro-bg.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
-    <div class="intro-inner" style="max-width:1180px; margin:0 auto; padding:64px 24px 56px; position:relative; z-index:1;">
+  <section class="reveal" style="background:#F7F7F5; border-bottom:1px solid #E4E4E2;">
+    <div class="intro-inner" style="max-width:1180px; margin:0 auto; padding:64px 24px 56px;">
       <nav class="mobile-nav" aria-label="Navegação">
         <a href="index.html">Home</a>
         <a href="index.html#servicos">Serviços</a>
@@ -327,9 +238,9 @@
       </nav>
       <div class="intro-flex">
         <div class="intro-text" style="max-width:680px;">
-          <div class="bf-shine" style="display:inline-flex; align-items:center; gap:9px; font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#A9812F; margin-bottom:16px; background:#141414; padding:6px 13px;">★ Black Friday · Até 30% OFF</div>
+          <div style="font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:3.5px; text-transform:uppercase; color:#8C8C8C; margin-bottom:16px;">New House • Produtos</div>
           <h1 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:clamp(34px,5.5vw,58px); line-height:1.02; letter-spacing:0.5px; text-transform:uppercase; color:#141414;">Catálogo de Produtos</h1>
-          <p style="font-family:'Barlow',sans-serif; font-size:16px; color:#5A5A5A; margin-top:18px; max-width:560px; line-height:1.7;">Os produtos que fazem parte da experiência New House — com descontos especiais de Black Friday em JORU e YGGI.</p>
+          <p style="font-family:'Barlow',sans-serif; font-size:16px; color:#5A5A5A; margin-top:18px; max-width:560px; line-height:1.7;">Os produtos que fazem parte da experiência New House.</p>
         </div>
         <div class="mini-promo-wrap" id="miniPromoWrap">
           <div class="mini-promo" id="miniPromo"></div>
@@ -342,20 +253,10 @@
   <!-- ===== GRADE DE PRODUTOS ===== -->
   <section class="reveal grade-produtos-sec" style="background:#FFFFFF; padding:56px 0 80px;">
     <div style="max-width:1180px; margin:0 auto; padding:0 24px;">
-
-      <div class="bf-banner-glow" style="background:#0C0C0C; padding:26px 30px; display:flex; align-items:center; justify-content:space-between; gap:20px 26px; flex-wrap:wrap; margin-bottom:44px; position:relative; overflow:hidden;">
-        <div style="position:absolute; inset:0; background:radial-gradient(circle at 85% 50%, rgba(201,162,39,0.16), transparent 55%);"></div>
-        <div style="position:relative; z-index:2;">
-          <div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:clamp(18px,2.6vw,24px); letter-spacing:1px; text-transform:uppercase; color:#FFFFFF; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">Black Friday <span style="color:#C9A227;">30% OFF</span> <span style="font-family:'Oswald',sans-serif; font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; background:#C9A227; color:#1A1508; padding:4px 11px; font-weight:600;">JORU &amp; YGGI</span></div>
-          <div style="font-family:'Barlow',sans-serif; font-size:14px; color:#B6B6B8; margin-top:8px; line-height:1.5;">Descontos de <b style="color:#E9CE83;">30%</b> em toda a linha JORU Cosmetics e YGGI For Men. Só nesta semana!</div>
-        </div>
-        <a href="https://wa.me/5517997550146?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20aproveitar%20os%2030%25%20de%20desconto%20da%20Black%20Friday%20em%20produtos%20JORU%20e%20YGGI." target="_blank" rel="noopener" style="position:relative; z-index:2; display:inline-flex; align-items:center; gap:10px; background:#C9A227; color:#1A1508; font-family:'Oswald',sans-serif; font-weight:600; font-size:13px; letter-spacing:1.3px; text-transform:uppercase; padding:14px 26px; white-space:nowrap; flex:0 0 auto;">Ver ofertas <span>→</span></a>
-      </div>
-
       <div class="produtos-grid">
 
         <div class="produto-card reveal" data-produto='{"nome":"Shampoo","marca":"YGGI For Men","desc":"Óleo de Girassol · Hidratante · Limpeza suave · Sem sal","volume":"250ml","preco":"R$ 89,90"}'>
-          <div class="produto-photo"><span class="produto-badge-bf">Black Friday</span><img src="assets/produtos/yggi-shampoo.jpg" alt="Shampoo, YGGI For Men" loading="lazy" decoding="async"></div>
+          <div class="produto-photo"><img src="assets/produtos/yggi-shampoo.jpg" alt="Shampoo, YGGI For Men" loading="lazy" decoding="async"></div>
           <div class="produto-info">
             <div class="produto-nome">Shampoo</div>
             <div class="produto-marca">YGGI For Men</div>
@@ -368,7 +269,7 @@
         
 
         <div class="produto-card reveal" data-produto='{"nome":"Leave-in","marca":"YGGI For Men","desc":"Hidratação · Proteção térmica · Controle de frizz","volume":"200ml","preco":"R$ 89,90"}'>
-          <div class="produto-photo"><span class="produto-badge-bf">Black Friday</span><img src="assets/produtos/yggi-leavein.jpg" alt="Leave-in, YGGI For Men" loading="lazy" decoding="async"></div>
+          <div class="produto-photo"><img src="assets/produtos/yggi-leavein.jpg" alt="Leave-in, YGGI For Men" loading="lazy" decoding="async"></div>
           <div class="produto-info">
             <div class="produto-nome">Leave-in</div>
             <div class="produto-marca">YGGI For Men</div>
@@ -381,7 +282,7 @@
         
 
         <div class="produto-card reveal" data-produto='{"nome":"Máscara Hidratante","marca":"YGGI","desc":"Manteiga de Karité · Óleo de Argan","volume":"250ml","preco":"R$ 89,90"}'>
-          <div class="produto-photo"><span class="produto-badge-bf">Black Friday</span><img src="assets/produtos/yggi-mascara-hidratante.jpg" alt="Máscara Hidratante, YGGI" loading="lazy" decoding="async"></div>
+          <div class="produto-photo"><img src="assets/produtos/yggi-mascara-hidratante.jpg" alt="Máscara Hidratante, YGGI" loading="lazy" decoding="async"></div>
           <div class="produto-info">
             <div class="produto-nome">Máscara Hidratante</div>
             <div class="produto-marca">YGGI</div>
@@ -394,7 +295,7 @@
         
 
         <div class="produto-card reveal" data-produto='{"nome":"Recovery","marca":"YGGI For Men","desc":"Reconstrução imediata · Recuperação intensa para cabelos danificados","volume":"200ml","preco":"R$ 69,90"}'>
-          <div class="produto-photo"><span class="produto-badge-bf">Black Friday</span><img src="assets/produtos/yggi-recovery.jpg" alt="Recovery, YGGI For Men" loading="lazy" decoding="async"></div>
+          <div class="produto-photo"><img src="assets/produtos/yggi-recovery.jpg" alt="Recovery, YGGI For Men" loading="lazy" decoding="async"></div>
           <div class="produto-info">
             <div class="produto-nome">Recovery</div>
             <div class="produto-marca">YGGI For Men</div>
@@ -407,7 +308,7 @@
         
 
         <div class="produto-card reveal" data-produto='{"nome":"Óleo Barber","marca":"YGGI For Men","desc":"Barba e cabelo","volume":"30ml","preco":"R$ 49,90"}'>
-          <div class="produto-photo"><span class="produto-badge-bf">Black Friday</span><img src="assets/produtos/yggi-oleo-barber.jpg" alt="Óleo Barber, YGGI For Men" loading="lazy" decoding="async"></div>
+          <div class="produto-photo"><img src="assets/produtos/yggi-oleo-barber.jpg" alt="Óleo Barber, YGGI For Men" loading="lazy" decoding="async"></div>
           <div class="produto-info">
             <div class="produto-nome">Óleo Barber</div>
             <div class="produto-marca">YGGI For Men</div>
@@ -420,7 +321,7 @@
         
 
         <div class="produto-card reveal" data-produto='{"nome":"Balm Barber","marca":"YGGI For Men","desc":"Hidrata e perfuma · Disciplina, maciez, anti-frizz","volume":"140ml","preco":"R$ 59,90"}'>
-          <div class="produto-photo"><span class="produto-badge-bf">Black Friday</span><img src="assets/produtos/yggi-balm-barber.jpg" alt="Balm Barber, YGGI For Men" loading="lazy" decoding="async"></div>
+          <div class="produto-photo"><img src="assets/produtos/yggi-balm-barber.jpg" alt="Balm Barber, YGGI For Men" loading="lazy" decoding="async"></div>
           <div class="produto-info">
             <div class="produto-nome">Balm Barber</div>
             <div class="produto-marca">YGGI For Men</div>
@@ -433,7 +334,7 @@
         
 
         <div class="produto-card reveal" data-produto='{"nome":"Shampoo Anticaspa","marca":"YGGI For Men","desc":"Vital Scalp Balance · Previne e trata a caspa sem ressecar os fios","volume":"300ml","preco":"R$ 69,90"}'>
-          <div class="produto-photo"><span class="produto-badge-bf">Black Friday</span><img src="assets/produtos/yggi-anticaspa.jpg" alt="Shampoo Anticaspa, YGGI For Men" loading="lazy" decoding="async"></div>
+          <div class="produto-photo"><img src="assets/produtos/yggi-anticaspa.jpg" alt="Shampoo Anticaspa, YGGI For Men" loading="lazy" decoding="async"></div>
           <div class="produto-info">
             <div class="produto-nome">Shampoo Anticaspa</div>
             <div class="produto-marca">YGGI For Men</div>
@@ -446,7 +347,7 @@
         
 
         <div class="produto-card reveal" data-produto='{"nome":"Pó Modelador","marca":"YGGI For Men","desc":"Texturizador · Efeito seco","volume":"10g","preco":"R$ 69,90"}'>
-          <div class="produto-photo"><span class="produto-badge-bf">Black Friday</span><img src="assets/produtos/yggi-po-modelador.jpg" alt="Pó Modelador, YGGI For Men" loading="lazy" decoding="async"></div>
+          <div class="produto-photo"><img src="assets/produtos/yggi-po-modelador.jpg" alt="Pó Modelador, YGGI For Men" loading="lazy" decoding="async"></div>
           <div class="produto-info">
             <div class="produto-nome">Pó Modelador</div>
             <div class="produto-marca">YGGI For Men</div>
@@ -457,7 +358,7 @@
         </div>
 
         <div class="produto-card reveal" data-produto='{"nome":"Pasta Neutra","marca":"YGGI For Men","desc":"Fixação · Modelagem · Brilho · Efeito úmido","volume":"80g","preco":"R$ 49,90"}'>
-          <div class="produto-photo"><span class="produto-badge-bf">Black Friday</span><img src="assets/produtos/yggi-pasta-neutra.jpg" alt="Pasta Neutra, YGGI For Men" loading="lazy" decoding="async"></div>
+          <div class="produto-photo"><img src="assets/produtos/yggi-pasta-neutra.jpg" alt="Pasta Neutra, YGGI For Men" loading="lazy" decoding="async"></div>
           <div class="produto-info">
             <div class="produto-nome">Pasta Neutra</div>
             <div class="produto-marca">YGGI For Men</div>
@@ -468,7 +369,7 @@
         </div>
 
         <div class="produto-card reveal" data-produto='{"nome":"Pasta Matte","marca":"YGGI For Men","desc":"Modelagem · Definição · Fixação · Efeito seco","volume":"80g","preco":"R$ 49,90"}'>
-          <div class="produto-photo"><span class="produto-badge-bf">Black Friday</span><img src="assets/produtos/yggi-pasta-matte.jpg" alt="Pasta Matte, YGGI For Men" loading="lazy" decoding="async"></div>
+          <div class="produto-photo"><img src="assets/produtos/yggi-pasta-matte.jpg" alt="Pasta Matte, YGGI For Men" loading="lazy" decoding="async"></div>
           <div class="produto-info">
             <div class="produto-nome">Pasta Matte</div>
             <div class="produto-marca">YGGI For Men</div>
@@ -480,7 +381,7 @@
 
 
         <div class="produto-card reveal" data-produto='{"nome":"Hydra Action","marca":"JORU Cosmetics","desc":"Shampoo · Óleos nobres · Queratina hidrolisada","volume":"260ml","de":"R$ 99,90","por":"R$ 79,90"}'>
-          <div class="produto-photo"><span class="produto-badge-bf">Black Friday</span><img src="assets/produtos/joru-hydra-action-shampoo.jpg" alt="Shampoo Hydra Action, JORU Cosmetics" loading="lazy" decoding="async"></div>
+          <div class="produto-photo"><img src="assets/produtos/joru-hydra-action-shampoo.jpg" alt="Shampoo Hydra Action, JORU Cosmetics" loading="lazy" decoding="async"></div>
           <div class="produto-info">
             <div class="produto-nome">Hydra Action</div>
             <div class="produto-marca">JORU Cosmetics</div>
@@ -493,7 +394,7 @@
         
 
         <div class="produto-card reveal" data-produto='{"nome":"Hydra Action","marca":"JORU Cosmetics","desc":"Máscara · Glicerina + Manteiga de Karité · Óleos nobres","de":"R$ 129,90","por":"R$ 103,90"}'>
-          <div class="produto-photo"><span class="produto-badge-bf">Black Friday</span><img src="assets/produtos/joru-hydra-action-mascara.jpg" alt="Máscara Hydra Action, JORU Cosmetics" loading="lazy" decoding="async"></div>
+          <div class="produto-photo"><img src="assets/produtos/joru-hydra-action-mascara.jpg" alt="Máscara Hydra Action, JORU Cosmetics" loading="lazy" decoding="async"></div>
           <div class="produto-info">
             <div class="produto-nome">Hydra Action</div>
             <div class="produto-marca">JORU Cosmetics</div>
@@ -506,7 +407,7 @@
         
 
         <div class="produto-card reveal" data-produto='{"nome":"Nutri Action","marca":"JORU Cosmetics","desc":"Shampoo · Queratina hidrolisada · Proteína do trigo · Força e resistência","volume":"260ml","de":"R$ 99,90","por":"R$ 79,90"}'>
-          <div class="produto-photo"><span class="produto-badge-bf">Black Friday</span><img src="assets/produtos/joru-nutri-action-shampoo.jpg" alt="Shampoo Nutri Action, JORU Cosmetics" loading="lazy" decoding="async"></div>
+          <div class="produto-photo"><img src="assets/produtos/joru-nutri-action-shampoo.jpg" alt="Shampoo Nutri Action, JORU Cosmetics" loading="lazy" decoding="async"></div>
           <div class="produto-info">
             <div class="produto-nome">Nutri Action</div>
             <div class="produto-marca">JORU Cosmetics</div>
@@ -520,7 +421,7 @@
 
 
         <div class="produto-card reveal" data-produto='{"nome":"Nutri Action","marca":"JORU Cosmetics","desc":"Máscara · Queratina hidrolisada · Proteína do trigo · Nutrição intensiva","volume":"300g","de":"R$ 129,90","por":"R$ 103,90"}'>
-          <div class="produto-photo"><span class="produto-badge-bf">Black Friday</span><img src="assets/produtos/joru-nutri-action-mascara.jpg" alt="Máscara Nutri Action, JORU Cosmetics" loading="lazy" decoding="async"></div>
+          <div class="produto-photo"><img src="assets/produtos/joru-nutri-action-mascara.jpg" alt="Máscara Nutri Action, JORU Cosmetics" loading="lazy" decoding="async"></div>
           <div class="produto-info">
             <div class="produto-nome">Nutri Action</div>
             <div class="produto-marca">JORU Cosmetics</div>
@@ -755,9 +656,7 @@
     var WHATSAPP_NUM = '5517997550146';
 
     function buildMessage(p){
-      var linhas = p.blackFriday
-        ? ['Olá! Vi que o produto ' + p.nome + ' (' + p.marca + ') está na Black Friday e queria aproveitar os 30% de desconto!']
-        : ['Olá! Vim pelo site da New House Barber e tenho interesse no seguinte produto:'];
+      var linhas = ['Olá! Vim pelo site da New House Barber e tenho interesse no seguinte produto:'];
       linhas.push('Produto: ' + p.nome);
       linhas.push('Marca: ' + p.marca);
       linhas.push('Descrição: ' + p.desc);
@@ -768,9 +667,7 @@
       } else if (p.preco) {
         linhas.push('Valor: ' + p.preco);
       }
-      if (!p.blackFriday) {
-        linhas.push(p.por ? 'Gostaria de aproveitar essa promoção e saber mais informações!' : 'Gostaria de saber mais informações sobre esse produto!');
-      }
+      linhas.push(p.por ? 'Gostaria de aproveitar essa promoção e saber mais informações!' : 'Gostaria de saber mais informações sobre esse produto!');
       return linhas.join('\n');
     }
 
@@ -783,47 +680,39 @@
     cards.forEach(function(el){
       var data;
       try { data = JSON.parse(el.getAttribute('data-produto')); } catch(e){ return; }
-      data.blackFriday = !!el.querySelector('.produto-badge-bf');
       var btn = el.querySelector('.produto-btn');
       if (btn) btn.setAttribute('href', waLink(data));
       var img = el.querySelector('.produto-photo img');
-      produtos.push({ data: data, img: img, el: el });
+      produtos.push({ data: data, img: img });
     });
 
-    /* ----- Mini hero: vitrine automática Black Friday ----- */
+    /* ----- Mini hero: vitrine automática de promoções ----- */
     var wrap = document.getElementById('miniPromoWrap');
     var track = document.getElementById('miniPromo');
     var dotsWrap = document.getElementById('miniPromoDots');
     if (!wrap || !track) return;
 
-    var promos = produtos.filter(function(p){ return !!p.el.querySelector('.produto-badge-bf'); });
+    var promos = produtos.filter(function(p){ return !!p.data.por; });
     if (promos.length === 0) { wrap.style.display = 'none'; return; }
 
     promos.forEach(function(p, i){
       var slide = document.createElement('div');
       slide.className = 'mini-promo-slide' + (i === 0 ? ' active' : '');
-      var precoHtml = p.data.por
-        ? '<span class="mini-promo-de"></span><span class="mini-promo-por"></span>'
-        : '<span class="mini-promo-por"></span>';
       slide.innerHTML =
-        '<div class="mini-promo-photo"><span class="mini-promo-badge">Black Friday</span><img loading="lazy" decoding="async"></div>' +
+        '<div class="mini-promo-photo"><span class="mini-promo-badge">Promoção</span><img loading="lazy" decoding="async"></div>' +
         '<div class="mini-promo-info">' +
           '<div class="mini-promo-nome"></div>' +
           '<div class="mini-promo-marca"></div>' +
-          '<div class="mini-promo-preco">' + precoHtml + '</div>' +
-          '<a class="mini-promo-btn" target="_blank" rel="noopener">Aproveitar Black Friday</a>' +
+          '<div class="mini-promo-preco"><span class="mini-promo-de"></span><span class="mini-promo-por"></span></div>' +
+          '<a class="mini-promo-btn" target="_blank" rel="noopener">Aproveitar promoção</a>' +
         '</div>';
       var img = slide.querySelector('.mini-promo-photo img');
       img.src = p.img ? p.img.getAttribute('src') : '';
       img.alt = p.data.nome + ', ' + p.data.marca;
       slide.querySelector('.mini-promo-nome').textContent = p.data.nome;
       slide.querySelector('.mini-promo-marca').textContent = p.data.marca;
-      if (p.data.por) {
-        slide.querySelector('.mini-promo-de').textContent = 'De ' + p.data.de;
-        slide.querySelector('.mini-promo-por').textContent = p.data.por;
-      } else {
-        slide.querySelector('.mini-promo-por').textContent = p.data.preco;
-      }
+      slide.querySelector('.mini-promo-de').textContent = 'De ' + p.data.de;
+      slide.querySelector('.mini-promo-por').textContent = p.data.por;
       slide.querySelector('.mini-promo-btn').setAttribute('href', waLink(p.data));
       track.appendChild(slide);
     });
