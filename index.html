@@ -3,1348 +3,343 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEW HOUSE BARBER</title>
-<link rel="icon" href="assets/logo.jpg" type="image/jpeg">
-<link rel="apple-touch-icon" href="assets/logo.jpg">
-<noscript><style>.reveal{opacity:1 !important; transform:none !important;}</style></noscript>
+<title>New House Barber | Barbearia em Santa Fé do Sul</title>
+<meta name="description" content="Corte, barba e vapor de ozônio na New House Barber, em Santa Fé do Sul - SP. Agende seu horário pelo WhatsApp.">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="assets/icone-natal.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icone-natal.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Barlow:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Barlow:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=add,bolt,call,campaign,chat,content_cut,groups,handshake,insights,location_on,photo_camera,spa,star,storefront,volume_off,volume_up,workspace_premium&display=block">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#FFFFFF; font-family:'Barlow',sans-serif; color:#141414; -webkit-font-smoothing:antialiased; }
-  a { color:inherit; text-decoration:none; }
-  a:hover { color:#141414; }
-  ::selection { background:#141414; color:#FFFFFF; }
-  html, body { max-width:100%; overflow-x:hidden; }
-  @media (max-width:640px){
-    .hero-sec { min-height:auto !important; display:flex !important; flex-direction:column !important; }
-    .hero-badge { display:none !important; }
-    .hero-content { padding-top:22px !important; padding-bottom:24px !important; order:1; }
-    .hero-media-col { order:2; }
-    .hero-stats { position:static !important; order:3; }
-    .hero-stats > div { flex-direction:column !important; align-items:flex-start !important; padding:20px 32px !important; gap:18px !important; }
-    .header-topbar { display:none !important; }
-    .header-row { display:flex !important; justify-content:space-between !important; padding-left:16px !important; padding-right:16px !important; }
-    .header-nav { display:none !important; }
-    .header-logo-mobile { display:block !important; }
-    .svc-grid { grid-template-columns:repeat(2,1fr) !important; }
-    .svc-intro { flex-basis:100% !important; border-right:none !important; border-bottom:1px solid #E4E4E2; }
-    .pacote-row, .drive-row { justify-content:center !important; min-width:0 !important; }
-    .pacote-row .pacote-card, .drive-row .pacote-card { flex:1 1 calc(50% - 11px) !important; min-width:150px !important; }
-  }
-  @media (max-width:400px){
-    .header-brand { font-size:15px !important; letter-spacing:1px !important; }
-  }
-
-  @media (max-width:1024px) and (min-width:641px){
-    .header-row { gap:6px !important; padding-left:16px !important; padding-right:16px !important; }
-    .header-nav { gap:7px !important; font-size:9.5px !important; letter-spacing:0.9px !important; }
-    .header-brand { font-size:14px !important; letter-spacing:1.5px !important; }
-    .header-subtitle { font-size:8.5px !important; letter-spacing:2.5px !important; }
-    .header-phone-text { font-size:11px !important; }
-    .header-row > div:last-child { gap:8px !important; }
-  }
-  /* Desktop-only (>=1025px): the left column (logo+nav, now 5 links) has more
-     content than the right column (Contato+phone), so with a plain "1fr auto
-     1fr" grid the left track was forced wider than the right to fit its own
-     min-content, pushing the centered brand block off-true-center. Using
-     minmax(0,1fr) removes that content-driven floor, so both side columns
-     split the leftover space exactly evenly: the brand sits truly centered,
-     and Contato/phone (already right-aligned within their column) land
-     further out toward the actual right corner. Mobile and tablet, which use
-     their own layouts above, are untouched. */
-  @media (min-width:1025px){
-    .header-row { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important; }
-    .header-nav { gap:9px !important; font-size:10px !important; letter-spacing:0.8px !important; }
-  }
-  @media (max-width:900px){
-    .hero-media-col { position:relative !important; width:100% !important; height:340px !important; }
-    .hero-sec { display:flex !important; flex-direction:column !important; }
-    .hero-content { padding-bottom:40px !important; }
-  }
-  /* Tablet-only (641–900px): the hero photo moves from stacked-on-top into the
-     hero itself, on the RIGHT side next to the text — the same idea as desktop.
-     The photo starts just to the right of the text column and fades from
-     transparent on its left edge to full strength on the right via a mask
-     gradient (light left → strong right). Mobile (≤640, absolute-overlay hero)
-     and desktop (≥901, its own side-by-side rules) are untouched. */
-  @media (min-width:641px) and (max-width:900px){
-    .hero-sec {
-      display:block !important;
-      position:relative !important;
-      min-height:500px !important;
-      overflow:hidden !important;
-    }
-    .hero-content {
-      position:relative !important;
-      z-index:2 !important;
-      padding-top:52px !important;
-      padding-bottom:96px !important;
-      order:0 !important;
-    }
-    .hero-text { max-width:340px !important; }
-    .hero-media-col {
-      position:absolute !important;
-      top:0 !important;
-      right:0 !important;
-      bottom:0 !important;
-      left:calc(24px + 340px + 20px) !important;
-      width:auto !important;
-      height:auto !important;
-      z-index:0 !important;
-      order:0 !important;
-      overflow:hidden !important;
-    }
-    .hero-media-col picture, .hero-media-col img {
-      display:block !important;
-      width:100% !important;
-      height:100% !important;
-    }
-    .hero-media-col img {
-      object-fit:cover !important;
-      object-position:center !important;
-      opacity:1 !important;
-      -webkit-mask-image:linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 20%, rgba(255,255,255,0.72) 44%, rgba(255,255,255,1) 66%) !important;
-      mask-image:linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 20%, rgba(255,255,255,0.72) 44%, rgba(255,255,255,1) 66%) !important;
-    }
-    .hero-media-legacy-fade { display:none !important; }
-    .hero-stats {
-      position:absolute !important;
-      left:0 !important;
-      right:0 !important;
-      bottom:0 !important;
-      z-index:2 !important;
-      order:0 !important;
-    }
-  }
-  @media (max-width:480px){
-    .pacote-card, .pacote-photo { min-width:0 !important; }
-    .pacote-row { min-width:0 !important; }
-  }
-  @media (max-width:900px){
-    .sobre-media { aspect-ratio:3/4 !important; }
-    .sobre-media, .sobre-text { min-width:0 !important; flex-basis:100% !important; }
-  }
-  @media (min-width:901px) and (max-width:1099px){
-    .hero-media-col { width:36% !important; }
-    .hero-text { max-width:340px !important; }
-  }
-  @media (min-width:1100px) and (max-width:1299px){
-    .hero-media-col { width:42% !important; }
-    .hero-text { max-width:420px !important; }
-  }
-  @media (min-width:1300px) and (max-width:1599px){
-    .hero-media-col { width:50% !important; }
-    .hero-text { max-width:500px !important; }
-  }
-  /* Desktop-only (mobile <=640px and tablet 641-900px hero media are untouched,
-     governed by the rules above/below): Card 1, 2 and 3 photos read as an
-     integrated background for the right side of the Hero instead of a photo
-     sitting in a boxed-in area. The media column's LEFT edge is placed exactly
-     1cm to the right of the text column (padding + hero-text's own max-width
-     for that breakpoint), and its right edge is pinned to the viewport edge,
-     so the photo always starts just past the text and fills the rest of the
-     width, regardless of viewport size. A mask gradient on the photo itself
-     - not a flat opacity - fades it in from nearly invisible near the text,
-     gaining color quickly, to its full original colors (no dimming) by the
-     halfway point and for the rest of the photo. */
-  @media (min-width:901px){
-    .hero-media-col { left:calc(max(0px, (100vw - 1180px) / 2) + 24px + 560px + 1cm) !important; right:0 !important; width:auto !important; }
-    .hero-media-col picture, .hero-media-col img {
-      display:block !important; width:100% !important; height:100% !important;
-    }
-    .hero-media-col img {
-      object-fit:cover !important;
-      -webkit-mask-image:linear-gradient(to right, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.4) 25%, rgba(255,255,255,0.75) 45%, rgba(255,255,255,1) 70%) !important;
-      mask-image:linear-gradient(to right, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.4) 25%, rgba(255,255,255,0.75) 45%, rgba(255,255,255,1) 70%) !important;
-    }
-    /* Cards 1, 2 e 3 (foto nova, os dois barbeiros, foto de turma): "cover"
-       preenche o card inteiro sem deformar, sempre centralizado.
-       Seletores escopados a .hero-slide: sem o prefixo, [data-slide="N"]
-       também bateria nos .ozonio-slide da seção de Experiência, que reusam
-       os mesmos índices 0-3 para o próprio carrossel. */
-    .hero-slide[data-slide="0"] img, .hero-slide[data-slide="1"] img, .hero-slide[data-slide="2"] img {
-      object-fit:cover !important; object-position:center center !important;
-    }
-    /* Cards 1, 2, 3 e 4 (fotos escuras): a mascara compartilhada comeca em 0
-       (totalmente transparente) na borda esquerda, suavizando a transicao e
-       eliminando qualquer degrau/risco vertical. */
-    .hero-slide[data-slide="0"] img, .hero-slide[data-slide="1"] img, .hero-slide[data-slide="2"] img, .hero-slide[data-slide="3"] img {
-      -webkit-mask-image:linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 25%, rgba(255,255,255,0.75) 45%, rgba(255,255,255,1) 70%) !important;
-      mask-image:linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 25%, rgba(255,255,255,0.75) 45%, rgba(255,255,255,1) 70%) !important;
-    }
-    /* Card 4 (foto de produto, hero "Produtos New House"): mesmo tratamento
-       (cover + máscara) dos demais cards, para manter a mesma qualidade visual. */
-    .hero-slide[data-slide="3"] img { object-fit:cover !important; object-position:center 30% !important; }
-    .hero-media-legacy-fade { display:none !important; }
-  }
-  @media (min-width:901px) and (max-width:1099px){
-    .hero-media-col { left:calc(24px + 340px + 1cm) !important; }
-  }
-  @media (min-width:1100px) and (max-width:1299px){
-    .hero-media-col { left:calc(max(0px, (100vw - 1180px) / 2) + 24px + 420px + 1cm) !important; }
-  }
-  @media (min-width:1300px) and (max-width:1599px){
-    .hero-media-col { left:calc(max(0px, (100vw - 1180px) / 2) + 24px + 500px + 1cm) !important; }
-  }
-  .svc-grid { flex:1 1 480px; display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); }
-  .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
-  .reveal.is-visible { opacity:1; transform:translateY(0); }
-
-  /* "Escola de Barbeiros" — reflexo de luz minimalista passando pelas letras.
-     Tecnica leve: um gradiente escuro com uma faixa de cinza medio um pouco
-     mais clara, recortado no texto (background-clip:text) e deslocado em loop.
-     O brilho e sutil (cinza, nao branco), o texto segue 100% legivel, e ha uma
-     pausa entre cada passada para nao poluir. Respeita prefers-reduced-motion. */
-  .shimmer-text {
-    background:linear-gradient(100deg, #141414 0%, #141414 42%, #8f8f8f 50%, #141414 58%, #141414 100%);
-    background-size:220% 100%;
-    background-position:150% 0;
-    -webkit-background-clip:text; background-clip:text;
-    -webkit-text-fill-color:transparent; color:transparent;
-    animation:shimmerSweep 6s ease-in-out infinite;
-    will-change:background-position;
-  }
-  @keyframes shimmerSweep {
-    0% { background-position:150% 0; }
-    45%, 100% { background-position:-50% 0; }
-  }
-  @media (prefers-reduced-motion: reduce){
-    .shimmer-text { animation:none; background:none; -webkit-text-fill-color:#141414; color:#141414; }
-  }
-
-  /* Secao "Escola de Barbeiros" (apresentacao na home): 2 colunas no desktop
-     (texto | area de fotos), empilhadas no mobile. Area de fotos e um
-     placeholder elegante, pronto para receber imagens reais depois. */
-  .escola-wrap { display:flex; flex-wrap:wrap; gap:48px; align-items:center; }
-  .escola-text { flex:1.05 1 400px; min-width:280px; }
-  .escola-media { flex:1 1 440px; min-width:280px; }
-  /* Quadro de fotos da Escola: carrossel automático das 3 fotos reais
-     (crossfade de 1s, troca a cada 3s, loop). Sem borda/fundo escuro,
-     sem controles e sem bolinhas — as fotos preenchem a área via
-     object-fit:cover, sem barras pretas nem deformação. Mesmo tamanho,
-     posição e proporção (4/3.4) do espaço que já existia. */
-  .escola-photo {
-    position:relative; aspect-ratio:4/3.4; overflow:hidden; background:#EDEDEB;
-  }
-  .escola-slide { position:absolute; inset:0; opacity:0; transition:opacity 1s ease; }
-  .escola-slide img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
-  .escola-feat-card { transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
-  .escola-feat-card:hover { transform:translateY(-4px); border-color:#C9A227; box-shadow:0 14px 30px -18px rgba(0,0,0,0.35); }
-  .escola-seq-item { transition:color .3s ease; }
-  @media (max-width:640px){
-    .escola-media { order:-1; }
-  }
-
-  /* ===== Vitrine "Produtos New House" ===== Grade de cards de produto —
-     mesma linguagem visual dos outros cards do site (borda clara, hover
-     com leve elevação + borda dourada). object-fit:cover mantém a foto
-     sem deformar; as linhas do grid ficam com a mesma altura. auto-fit
-     faz 5 por linha no desktop (1180px), menos colunas no tablet e
-     1 coluna em telas estreitas de mobile — fotos grandes, sem apertar. */
-  .produtos-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:22px; }
-  .produto-card { background:#FFFFFF; border:1px solid #E4E4E2; overflow:hidden; display:flex; flex-direction:column; transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
-  .produto-card:hover { transform:translateY(-5px); border-color:#C9A227; box-shadow:0 16px 34px -20px rgba(0,0,0,0.33); }
-  .produto-photo { position:relative; aspect-ratio:4/5; overflow:hidden; background:#F2F2F0; }
-  .produto-photo img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
-  .produto-info { padding:18px 18px 22px; flex:1; }
-  .produto-nome { font-family:'Oswald',sans-serif; font-weight:600; font-size:15px; letter-spacing:1px; text-transform:uppercase; color:#141414; }
-  .produto-marca { font-family:'Oswald',sans-serif; font-size:10.5px; letter-spacing:1.8px; text-transform:uppercase; color:#A9812F; margin-top:4px; }
-  .produto-desc { font-family:'Barlow',sans-serif; font-size:12.5px; color:#6B6B6B; margin-top:8px; line-height:1.55; }
-  .produto-btn, .produto-btn:hover, .produto-btn:visited { color:#FFFFFF; }
-  .produto-btn { display:block; text-align:center; margin-top:14px; font-family:'Oswald',sans-serif; font-weight:600; font-size:11.5px; letter-spacing:1.3px; text-transform:uppercase; padding:11px; background:#141414; transition:background .3s ease; }
-  .produto-btn:hover { background:#C9A227; }
-  .produto-preco { display:flex; align-items:baseline; gap:9px; margin-top:10px; }
-  .produto-preco-de { font-family:'Barlow',sans-serif; font-size:13px; color:#A9A9A7; text-decoration:line-through; }
-  .produto-preco-por { font-family:'Oswald',sans-serif; font-weight:700; font-size:19px; color:#A9812F; }
-  .produto-preco-cat { font-family:'Oswald',sans-serif; font-weight:700; font-size:17px; color:#141414; margin-top:10px; }
-
-  /* ===== "Nosso Barbeiro" ===== Felipe Boscolo centralizado (card com
-     largura limitada, para não "esticar" sozinho) e, abaixo, as 3
-     especialidades em grade de mesma importância visual (1 coluna no
-     celular). Foto sem fundo (PNG transparente): sem caixa/borda, o
-     recorte "flutua" direto sobre o fundo branco da seção. */
-  .barbeiros-wrap { display:flex; flex-direction:column; align-items:center; }
-  .barbeiro-card { width:100%; max-width:300px; }
-  .barbeiro-photo { position:relative; aspect-ratio:4/5; display:flex; align-items:flex-end; justify-content:center; }
-  .barbeiro-photo img { display:block; width:100%; height:100%; object-fit:contain; object-position:bottom center; }
-  .barbeiro-nome { font-family:'Oswald',sans-serif; font-weight:600; font-size:16px; letter-spacing:1.5px; text-transform:uppercase; color:#141414; text-align:center; margin-top:16px; }
-
-  .barbeiro-especialidades { margin-top:48px; display:grid; grid-template-columns:repeat(3, 1fr); gap:36px; width:100%; max-width:960px; }
-  .especialidade-card { text-align:center; }
-  .especialidade-icone { width:44px; height:44px; border-radius:50%; border:1px solid #DADAD8; background:#FFFFFF; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; transition:transform .35s ease, border-color .35s ease; }
-  .especialidade-card:hover .especialidade-icone { transform:translateY(-4px); border-color:#C9A227; }
-  .especialidade-titulo { font-family:'Oswald',sans-serif; font-weight:600; font-size:14px; letter-spacing:1.3px; text-transform:uppercase; color:#141414; }
-  .especialidade-desc { font-family:'Barlow',sans-serif; font-size:13px; color:#6B6B6B; margin-top:8px; line-height:1.6; max-width:260px; margin-left:auto; margin-right:auto; }
-  @media (max-width:760px){ .barbeiro-especialidades { grid-template-columns:1fr; gap:30px; max-width:320px; } }
-  @media (prefers-reduced-motion: reduce){ .especialidade-icone { transition:none; } .especialidade-card:hover .especialidade-icone { transform:none; } }
-
-  /* ===== "A Experiência Fala Por Si" ===== Dois vídeos lado a lado no
-     desktop (o vídeo com depoimento recebe mais destaque: flex 1.25 contra
-     1), empilhando no mobile com o depoimento primeiro. Caixa vertical
-     (9/16) respeita a proporção original dos dois vídeos (ambos gravados
-     em pé), sem cortar o conteúdo. Vídeo de apoio tocando sozinho, mudo,
-     em loop (mesmo padrão já usado em "Experiências New House"); o vídeo
-     com depoimento usa controles nativos e só inicia com som quando o
-     usuário clica em play — nunca autoplay com áudio. */
-  .exp-grid { display:flex; flex-wrap:wrap; gap:32px; align-items:flex-start; }
-  .exp-card { flex:1 1 260px; min-width:240px; }
-  .exp-card.exp-depoimento { flex:1.25 1 300px; }
-  .exp-media { position:relative; aspect-ratio:9/16; overflow:hidden; background:#141414; border:1px solid #E4E4E2; }
-  .exp-media video { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
-  .exp-caption { font-family:'Dancing Script',cursive; font-size:22px; color:#141414; text-align:center; margin-top:16px; line-height:1; }
-  .exp-caption span { background:linear-gradient(104deg, rgba(201,162,39,0) 0%, rgba(201,162,39,0.38) 6%, rgba(201,162,39,0.38) 94%, rgba(201,162,39,0) 100%); padding:2px 4px; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
-
-  /* ===== "Experiência New House" — Vaporizador de Ozônio ===== Foto grande
-     do tratamento (object-fit:contain, sem cortar nada) de um lado e texto +
-     benefícios do outro; abaixo, os vídeos já existentes da seção viram
-     conteúdo complementar numa faixa (rolagem horizontal no celular). */
-  .ozonio-item { display:flex; align-items:flex-start; gap:14px; }
-  .ozonio-icone { flex:0 0 auto; width:38px; height:38px; border-radius:50%; border:1px solid #DADAD8; background:#FFFFFF; display:flex; align-items:center; justify-content:center; }
-  .ozonio-item-titulo { font-family:'Oswald',sans-serif; font-weight:600; font-size:13.5px; letter-spacing:0.6px; text-transform:uppercase; color:#141414; }
-  .ozonio-item-desc { font-family:'Barlow',sans-serif; font-size:13px; color:#6B6B6B; margin-top:4px; line-height:1.55; max-width:380px; }
-
-  .ozonio-videos-row { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
-  .ozonio-video-card { position:relative; aspect-ratio:9/16; overflow:hidden; border-radius:8px; background:#141414; border:1px solid #E4E4E2; transition:transform .4s ease, box-shadow .4s ease; }
-  .ozonio-video-card:hover { transform:translateY(-5px); box-shadow:0 16px 30px -18px rgba(0,0,0,.35); }
-  .ozonio-video-card video { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
-  @media (prefers-reduced-motion: reduce){ .ozonio-video-card { transition:none; } .ozonio-video-card:hover { transform:none; } }
-  @media (max-width:760px){
-    .ozonio-videos-row { display:flex; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:8px; }
-    .ozonio-video-card { flex:0 0 150px; }
-  }
-
-  /* Mobile-only header nav: hidden by default so desktop/tablet are untouched;
-     turned on inside the <=640px block below. */
-  .mobile-nav { display:none; }
-
-  /* ===== MOBILE-ONLY FIXES (<=640px). Desktop and tablet styles above are untouched. ===== */
-  @media (max-width:640px){
-    /* Hero: Card 2 (foto) and Card 3 (vídeo) become a faint background layer INSIDE
-       the hero itself, instead of a block stacked below the text. */
-    .hero-media-col {
-      position:absolute !important;
-      inset:0 !important;
-      width:100% !important;
-      height:100% !important;
-      z-index:0 !important;
-    }
-    .hero-media-col img, .hero-media-col video {
-      object-fit:contain !important;
-      object-position:center !important;
-      opacity:0.85 !important;
-    }
-    /* Mobile photo treatment: two stacked overlays give a directional look —
-       a light veil (top layer) keeps the dark headline/paragraph/buttons
-       legible, heavier on the left and easing off toward the right; a subtle
-       dark layer (bottom) grows from the middle to the right edge so the photo
-       reads with more presence/definition on that side without going too dark
-       or hurting text contrast. Mobile-only: desktop and tablet keep their own
-       treatment untouched. */
-    .hero-media-col::after {
-      content:'';
-      position:absolute; inset:0;
-      background:
-        linear-gradient(90deg, rgba(247,247,245,0.88) 0%, rgba(247,247,245,0.78) 44%, rgba(247,247,245,0.55) 70%, rgba(247,247,245,0.38) 100%),
-        linear-gradient(90deg, rgba(18,16,14,0) 50%, rgba(18,16,14,0.10) 76%, rgba(18,16,14,0.22) 100%);
-      pointer-events:none;
-    }
-    /* Uniform dark overlay on each of the 3 hero cards (mobile only): a
-       translucent black layer painted directly over each slide's image so the
-       photos read darker and more contrasted. It sits above the images but
-       below the headline/paragraph/buttons (z-index:2) and never blocks clicks.
-       Mobile-only — desktop and tablet keep their own image treatment. */
-    .hero-slide::after {
-      content:'';
-      position:absolute;
-      inset:0;
-      background:rgba(0,0,0,0.32);
-      pointer-events:none;
-    }
-    /* Os 4 cards: a foto de cada slide fica mais baixa que a altura total do
-       card (texto + botões deixam o hero bem mais alto que a própria foto),
-       e com align-items:center (herdado do desktop) ela ficava centralizada
-       nesse espaço todo — sobrando uma faixa em branco ACIMA da foto, bem
-       atrás do título, em vez da foto começar logo no topo do card (onde
-       o título visualmente começa). Ancorar no topo fecha esse vão nos 4
-       cards, sem alterar enquadramento/corte de nenhuma foto. */
-    .hero-slide { align-items:flex-start !important; }
-    /* Cards 1 e 2 (foto nova do corte + os dois barbeiros — ambas fotos
-       horizontais 16:9): renderizados ACIMA das camadas brancas
-       compartilhadas (legacy-fade + veu da media-col) via z-index, e com um
-       veu proprio bem mais leve, sem lavar a imagem e mantendo
-       titulo/subtitulo/botoes legiveis. Cards 3 e 4 continuam usando o
-       tratamento compartilhado, inalterados. */
-    .hero-slide[data-slide="0"], .hero-slide[data-slide="1"] { z-index:1 !important; }
-    .hero-slide[data-slide="0"]::after, .hero-slide[data-slide="1"]::after {
-      background:linear-gradient(90deg, rgba(247,247,245,0.68) 0%, rgba(247,247,245,0.56) 45%, rgba(247,247,245,0.4) 72%, rgba(247,247,245,0.26) 100%);
-    }
-    /* Cards 1 e 2 (fotos horizontais): o <picture>/<img> ficavam com
-       display:inline e sem altura definida, entao a caixa da imagem assumia
-       a altura natural da propria foto (largura 100% + altura conforme a
-       proporcao dela). Com uma foto mais larga que alta isso sobrava uma
-       faixa fina, com muito espaco em branco. Preencher com altura:100% do
-       card resolvia o espaco em branco, mas fazia a foto subir ate debaixo
-       do menu HOME/SERVICOS/... (que tem fundo transparente, pensado para
-       ficar sobre o fundo claro do hero, nao sobre uma foto). A solucao e
-       dar aos Cards 1 e 2 a MESMA altura/proporcao que os Cards 3 e 4 já têm
-       (aspect-ratio identico ao das fotos deles: 1086x1448) — assim eles
-       ficam do mesmo tamanho e na mesma posição que os outros dois
-       (centralizado verticalmente no card, com o menu livre em cima), e
-       "cover" preenche essa mesma area cortando so as laterais da foto, sem
-       deformar. Cards 3 e 4 continuam exatamente como estavam, inalterados. */
-    .hero-slide picture, .hero-slide img {
-      display:block !important;
-      width:100% !important;
-      height:100% !important;
-    }
-    .hero-slide img { object-fit:cover !important; object-position:center !important; }
-    .hero-content { position:relative !important; z-index:2 !important; }
-    .hero-stats { position:relative !important; z-index:2 !important; }
-
-    /* Header: stack logo, brand name/subtitle and phone as one centered
-       vertical column so nothing sits off to a corner or overlaps. */
-    .header-row {
-      flex-direction:column !important;
-      flex-wrap:nowrap !important;
-      align-items:center !important;
-      justify-content:center !important;
-      row-gap:6px !important;
-      padding-top:18px !important;
-      padding-bottom:18px !important;
-    }
-    .header-row > div:last-child { flex:0 0 auto !important; justify-content:center !important; }
-
-    /* Mobile navigation bar sitting at the top of the hero (in the space above
-       the headline). Same links/targets as the desktop header nav; the existing
-       smooth-scroll script handles the in-page jumps. Transparent so it blends
-       with the hero background. */
-    .mobile-nav {
-      display:flex !important;
-      justify-content:center;
-      align-items:center;
-      flex-wrap:wrap;
-      gap:9px 8px;
-      margin:0 0 30px;
-      padding:0 4px;
-      background:transparent;
-    }
-    .mobile-nav a {
-      font-family:'Oswald',sans-serif;
-      font-weight:600;
-      font-size:10.5px;
-      letter-spacing:1px;
-      text-transform:uppercase;
-      color:#3A3A3A;
-      padding-bottom:3px;
-      border-bottom:1.5px solid transparent;
-      line-height:1;
-    }
-    .mobile-nav a:first-child {
-      color:#141414;
-      border-bottom-color:#141414;
-    }
-
-    /* Botões do hero (4 cards): menores e mais compactos no mobile — reduz
-       altura/preenchimento interno e a fonte, mantendo toque confortável.
-       O botão "Aproveitar a promoção" (texto maior) ganha um pouco mais de
-       padding lateral para não quebrar de forma estranha. */
-    .hero-btn {
-      padding:11px 18px !important;
-      font-size:11.5px !important;
-      letter-spacing:1px !important;
-      gap:7px !important;
-    }
-    .hero-btn-promo {
-      padding:11px 20px !important;
-    }
-
-    /* Nossos Pacotes: Bronze + Prata on the first row, Ouro alone (centered) below */
-    .pacote-row .pacote-card:nth-child(1) { order:1; }
-    .pacote-row .pacote-card:nth-child(2) { order:3; }
-    .pacote-row .pacote-card:nth-child(3) { order:2; }
-
-    /* Pacotes Drive-Thru: the two lower-priced cards on the first row, the
-       featured one alone (centered) below */
-    .drive-row .pacote-card:nth-child(1) { order:3; }
-    .drive-row .pacote-card:nth-child(2) { order:1; }
-    .drive-row .pacote-card:nth-child(3) { order:2; }
-
-    /* Keep 2-per-row at every mobile width, widening cards and trimming
-       internal spacing/price size so nothing overflows or gets cut off */
-    .pacote-row, .drive-row { gap:12px !important; }
-    .pacote-row .pacote-card, .drive-row .pacote-card { flex:1 1 calc(50% - 6px) !important; min-width:0 !important; padding:22px 14px 20px !important; }
-    #pacotes > div { padding:0 16px !important; }
-    .pacote-card [style*="font-size:32px"] { font-size:21px !important; margin:8px 0 16px !important; }
-    .pacote-preco-parcela { font-size:28px !important; margin:2px 0 4px !important; }
-
-    /* pacote-photo relies on stretching to match the card row's height; on mobile
-       it wraps onto its own line with nothing to stretch against and collapses
-       to ~0px tall, so give it an explicit height */
-    .pacote-photo { height:220px !important; }
-  }
-
-  /* ===== Transição de página (cortina) entre Home e Escola de Barbeiros =====
-     Painel fixo que cobre a tela ao navegar entre as páginas internas e depois
-     sobe revelando a nova página. Fica fora da tela e sem capturar cliques
-     quando não há navegação, então não altera nada do layout/visual do site. */
-  .pt-overlay { position:fixed; inset:0; z-index:100000; background:#F7F7F5; transform:translateY(100%); pointer-events:none; will-change:transform; }
-  .pt-overlay.pt-animate { transition:transform .55s cubic-bezier(.76,0,.24,1); }
-  html.pt-cover .pt-overlay { transform:translateY(0); }
-  html.pt-reveal .pt-overlay { transform:translateY(-100%); }
-  @media (prefers-reduced-motion: reduce){ .pt-overlay.pt-animate { transition:none; } }
+:root{--cobre:#b17b49;--cobre-esc:#8a5a2e;--preto:#0e0e0e;--claro:#fcf9f8;--branco:#f9f9f9;--tinta:#0f172a;--txt:#475569;--gelo:#e7e5e5;--cinza:#acabaa;--serif:Newsreader,Georgia,serif;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font:400 16px/1.6 var(--sans);background:var(--preto);color:var(--gelo);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--cobre);outline-offset:3px}
+.ic{font-family:'Material Symbols Outlined';font-size:24px;line-height:1;width:1em;height:1em;overflow:hidden;color:var(--cobre);flex:none;font-feature-settings:'liga';white-space:nowrap}
+.wrap{max-width:1280px;margin:0 auto}
+.sec{padding:96px 16px}
+.dark{background:var(--preto)}.light{background:var(--claro);color:var(--preto)}.white{background:var(--branco);color:var(--preto)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
+h2.t{font-size:clamp(36px,5vw,56px);line-height:1.15;letter-spacing:-.03em;text-align:center}
+h2 em{color:var(--cobre)}
+.sub{text-align:center;color:var(--cinza);margin:16px auto 0;max-width:56ch}
+.light .sub,.white .sub{color:var(--txt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;transition:background .3s,color .3s,transform .3s,border-color .3s}
+.btn:active{transform:scale(.98)}
+.cta{background:var(--cobre);color:#1f0f00;font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;padding:16px 40px}
+.cta:hover{background:#c78f5b;transform:translateY(-2px)}
+/* topo */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,backdrop-filter .4s}
+.top.on{background:rgba(14,14,14,.86);backdrop-filter:blur(12px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 16px}
+.marca{display:flex;align-items:center;gap:12px;font:400 20px/1 var(--serif)}
+.logo{flex:none}
+.logo img{display:block;width:100%;height:100%;object-fit:contain}
+.marca .logo{width:58px;height:58px}
+.menu{display:flex;gap:32px}
+.menu a{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza);padding:14px 0;transition:color .3s}
+.menu a:hover{color:var(--cobre)}
+.burger{display:none;width:48px;height:48px;position:relative;z-index:2}
+.burger i{position:absolute;left:12px;width:24px;height:2px;background:var(--gelo);transition:transform .3s,top .3s}
+.burger i:first-child{top:19px}.burger i:last-child{top:27px}
+.burger[aria-expanded=true] i{top:23px;transform:rotate(45deg)}
+.burger[aria-expanded=true] i:last-child{transform:rotate(-45deg)}
+/* abertura */
+.hero{position:relative;padding:120px 16px 40px;text-align:center;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.3)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(14,14,14,.35),rgba(14,14,14,.6) 60%,var(--preto))}
+.hero .logo{width:200px;height:200px;margin:0 auto 28px}
+.hero h1{font-size:clamp(36px,4.4vw,52px);line-height:1.25;letter-spacing:-.02em;font-style:italic}
+.hero-p{font-size:clamp(17px,1.4vw,19px);line-height:1.7;color:var(--cinza);max-width:560px;margin:20px auto 40px}
+.filme{position:relative;width:min(400px,100%);aspect-ratio:9/16;margin:0 auto 40px;border:1px solid var(--cobre);border-radius:8px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.filme video{width:100%;height:100%;object-fit:cover}
+.som{position:absolute;top:12px;right:12px;height:44px;padding:0 16px 0 12px;border-radius:22px;background:rgba(0,0,0,.65);color:#fff;display:flex;align-items:center;gap:8px;font-size:14px;transition:background .3s}.som b{font-weight:600}
+.som:hover{background:#000}.som .ic{color:#fff}
+.fio{width:2px;height:48px;margin:56px auto 0;background:linear-gradient(var(--cobre),transparent);animation:fio 2s ease-in-out infinite;transform-origin:top}
+@keyframes fio{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@keyframes sobe{from{opacity:0;transform:translateY(24px)}}
+.hero-in>*{animation:sobe .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-in>:nth-child(2){animation-delay:.12s}.hero-in>:nth-child(3){animation-delay:.24s}.hero-in>:nth-child(4){animation-delay:.36s}.hero-in>:nth-child(5){animation-delay:.48s}
+/* casa */
+.casa{max-width:608px;margin:0 auto}
+.casa h2.t{text-align:left;font-weight:700;font-size:clamp(36px,4.4vw,51px);line-height:1.05;letter-spacing:-.015em;color:var(--tinta)}
+.casa h2 em{font-weight:400}
+.lema{font:italic 400 20px/1.5 var(--serif);color:var(--txt);margin-top:14px}
+.risco{width:64px;height:2px;background:linear-gradient(90deg,var(--cobre),transparent);margin:18px 0 32px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 40px rgba(15,23,42,.08);color:var(--tinta)}
+.faixa{position:relative;height:136px;background:#0b0b0b;display:flex;align-items:center;gap:16px;padding:0 20px;overflow:hidden;color:#fff;font:400 26px/1 var(--serif)}
+.faixa .logo{width:108px;height:108px}
+.faixa b{position:absolute;right:-6px;top:50%;transform:translateY(-50%);font:700 60px/.9 var(--sans);text-align:right;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.32);letter-spacing:-.02em}
+.dados{padding:24px 20px}
+.dados h3{font-weight:700;font-size:22px}
+.end{font-weight:600;font-size:15px;margin:6px 0 16px;padding-bottom:16px;border-bottom:1px solid #e2e8f0}
+.horas{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:14px;color:var(--txt)}
+.horas dd{font-weight:600;color:var(--tinta)}
+.dados>p{font-size:15px;color:var(--txt);margin:18px 0}
+.fotos{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#e2e8f0}
+.fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.fotos img.on{opacity:1}
+.arr{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:14px;z-index:2;transition:background .3s}
+.arr:hover{background:var(--cobre)}.prev{left:10px}.next{right:10px}
+.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 20px}
+.minis button{padding:0;border-radius:6px;overflow:hidden;aspect-ratio:16/9;opacity:.55;border:2px solid transparent;transition:opacity .3s,border-color .3s}
+.minis button.on,.minis button:hover{opacity:1}.minis button.on{border-color:var(--cobre)}
+.minis img{width:100%;height:100%;object-fit:cover}
+.b1,.b2{width:100%;border-radius:10px;font-weight:600;font-size:15px}
+.b1{background:var(--cobre);color:#1f0f00}.b1:hover{background:#c78f5b}
+.b2{border:1px solid #cbd5e1;margin-top:10px}.b2:hover{border-color:var(--cobre)}
+.prof{border-top:1px solid #e2e8f0}
+.prof h3{font-weight:700;font-size:20px;text-align:center;padding:28px 20px 18px}
+.retrato{aspect-ratio:4/5;background:radial-gradient(circle at 50% 35%,#4a4541,#141313 75%);overflow:hidden}
+.retrato img{width:100%;height:100%;object-fit:contain;object-position:bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.retrato:hover img{transform:scale(1.03);transform-origin:bottom}
+.ficha{padding:22px 20px 26px}
+.ficha strong{font:700 26px/1.1 var(--serif);display:block;margin-bottom:12px}
+.ficha ul{list-style:none;padding:0;font-size:15px;color:var(--txt);display:grid;gap:10px}
+.ficha b{color:var(--tinta);font-weight:600}
+/* experiências */
+.exps{max-width:560px;margin:56px auto 0;display:grid;gap:32px}
+.exp{display:grid;grid-template-columns:200px 1fr;background:#1a1c1c;border-radius:14px;overflow:hidden;min-height:270px}
+.exp:nth-child(even){grid-template-columns:1fr 200px}.exp:nth-child(even) .exp-f{order:2}
+.exp-f{overflow:hidden;position:relative}
+.exp-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.exp:hover img{transform:scale(1.06)}
+.exp-t{padding:28px 20px;align-self:center}
+.exp small{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#c78f5b}
+.exp h3{font-size:24px;line-height:1.15;margin:10px 0}
+.exp p{color:var(--cinza)}
+.centro{text-align:center;margin-top:48px}
+/* pacotes */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px;align-items:stretch}
+.pack{background:#fff;border:1px solid #ece7e3;border-radius:14px;padding:32px 28px;display:flex;flex-direction:column;transition:transform .4s,box-shadow .4s}
+.pack:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(15,23,42,.1)}
+.pack.top1{background:var(--preto);color:var(--gelo);border-color:var(--preto)}
+.pack h3{font-weight:700;font-size:24px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pack h3 span{font:600 12px/1 var(--sans);color:#1f0f00;background:var(--cobre);padding:7px 10px;border-radius:20px}
+.preco{font:400 46px/1.1 var(--serif);letter-spacing:-.02em;margin-top:18px}
+.cond{font-size:14px;color:var(--txt)}.top1 .cond,.top1 li{color:var(--cinza)}
+.pack ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px;color:var(--txt);font-size:15px}
+.pack li{padding-left:18px;position:relative}.pack li:before{content:"";position:absolute;left:0;top:.65em;width:8px;height:2px;background:var(--cobre)}
+.pack .btn{margin-top:auto}
+.drive{margin-top:56px}
+.drive h3{font-size:32px;text-align:center;margin-bottom:20px}
+.drive a{display:grid;grid-template-columns:1.2fr 1.4fr auto auto;gap:20px;align-items:center;padding:20px 8px;border-top:1px solid #ddd5cf;transition:background .3s,padding .3s}
+.drive a:last-child{border-bottom:1px solid #ddd5cf}.drive a:hover{background:#fff;padding-inline:20px}
+.drive b{font:700 21px/1.2 var(--serif)}.drive span{color:var(--txt)}.drive i{font:400 25px/1 var(--serif)}.drive u{text-decoration:none;font-weight:600;font-size:15px;color:var(--cobre-esc)}
+/* galeria */
+.gal{position:relative;max-width:1200px;margin:48px auto 0}
+.jan{overflow:hidden}
+.fila{--n:3;--g:20px;display:flex;gap:var(--g)}
+.fila img{flex:0 0 calc((100% - (var(--n) - 1)*var(--g))/var(--n));min-width:0;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.gal .arr{width:48px;height:48px;margin-top:-24px;background:rgba(14,14,14,.75);border:1px solid var(--cobre);color:#d69a63}
+.gal .arr:hover{background:var(--cobre);color:#fff}.gal .prev{left:-24px}.gal .next{right:-24px}
+/* benefícios */
+.bens{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+.ben{background:#fff;border-radius:14px;padding:36px 24px 36px 32px;display:flex;gap:16px;align-items:center;justify-content:space-between;box-shadow:0 4px 20px rgba(15,23,42,.05);transition:transform .4s,box-shadow .4s}
+.ben:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(15,23,42,.1)}
+.ben h3{font-weight:700;font-size:20px;line-height:1.2;margin-bottom:8px}.ben p{color:#4b5563;font-size:15px}.ben .ic{font-size:40px}
+/* escola */
+.tiles{max-width:900px;margin:48px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{border:1px solid #333635;background:#1a1c1c;border-radius:10px;padding:24px;display:flex;align-items:center;gap:16px;font-weight:600;transition:border-color .3s,transform .3s}
+.tile:hover{border-color:var(--cobre);transform:translateY(-2px)}
+/* depoimento e produtos */
+.dep{display:grid;grid-template-columns:1fr 340px;gap:64px;align-items:center;max-width:960px;margin:0 auto}
+.dep h2.t{text-align:left}.dep p{color:var(--txt);margin:20px 0 28px;max-width:44ch;font-size:18px}
+.dep .filme{margin:0;width:100%;box-shadow:0 14px 40px rgba(15,23,42,.18)}
+.linha{border:1px solid #cfcfcf;padding:12px 28px;font-weight:600;font-size:14px;letter-spacing:.04em}.linha:hover{border-color:var(--cobre);color:var(--cobre-esc)}
+.esteira{overflow:hidden;margin-top:48px;padding:10px 0 30px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.trilho{display:flex;width:max-content;animation:anda 45s linear infinite}
+.trilho:hover,.trilho:focus-within,.parada .trilho{animation-play-state:paused}
+@keyframes anda{to{transform:translateX(-50%)}}
+.prod{width:264px;margin-right:24px;background:#fff;border-radius:14px;padding:16px 16px 22px;box-shadow:0 6px 24px rgba(0,0,0,.06);display:flex;flex-direction:column;flex:none}
+.prod img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;margin-bottom:16px}
+.prod-n{font:700 21px/1.2 var(--serif)}.prod-m{font-size:14px;color:var(--txt);margin:2px 0 8px}
+.pausa{display:block;margin:0 auto 20px;font-size:14px;color:var(--txt);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 16px}
+/* dúvidas */
+.faq{display:grid;grid-template-columns:4fr 6fr;gap:72px;padding:0 0}
+.faq h2.t{text-align:left;font-size:clamp(36px,4vw,48px)}
+.faq details{border-bottom:1px solid #333635}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:21px 0;font-weight:600;cursor:pointer;transition:color .3s}
+.faq summary::-webkit-details-marker{display:none}.faq summary:hover{color:#d69a63}
+.faq summary .ic{transition:transform .3s}.faq details[open] .ic{transform:rotate(45deg)}
+.faq details p{color:var(--cinza);padding:0 40px 24px 0}.faq p a{color:#d69a63;text-decoration:underline;text-underline-offset:3px}
+/* história */
+.hist{position:relative;overflow:hidden}
+.hist:before{content:"”";position:absolute;right:6%;top:-40px;font:700 420px/1 var(--serif);color:#efefef;pointer-events:none}
+.hist .wrap{position:relative;display:grid;grid-template-columns:4fr 5fr;gap:96px;align-items:center}
+.hist h2.t{text-align:left;font-size:clamp(42px,5.6vw,72px);line-height:1.08}
+.hist p{color:#444;line-height:1.95;font-size:17px}.hist p+p{margin-top:22px}
+.redes{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+/* rodapé */
+.pe{background:#000;padding:64px 16px 32px;font-size:15px;color:var(--cinza)}
+.pe-g{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:56px}
+.pe .logo{width:116px;height:116px;margin-bottom:18px}
+.pe h3{font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#c78f5b;margin-bottom:20px}
+.pe a{display:inline-flex;align-items:center;gap:8px;min-height:44px;transition:color .3s}.pe a:hover{color:#fff}.pe .ic{font-size:18px}
+.pe-b{border-top:1px solid #262626;margin-top:48px;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px}
+/* entrada ao rolar */
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.vis{opacity:1;transform:none}
+@media(max-width:1000px){.fila{--n:2}}
+@media(max-width:1300px){.gal .prev{left:8px}.gal .next{right:8px}}
+@media(max-width:1000px){.bens{grid-template-columns:1fr 1fr}.packs{grid-template-columns:1fr;max-width:520px;margin-inline:auto}.faq,.hist .wrap{grid-template-columns:1fr;gap:40px}}
+@media(max-width:800px){
+.sec{padding:72px 16px}
+.burger{display:block}
+.menu{position:fixed;inset:0;height:100dvh;background:var(--preto);flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.menu.on{opacity:1;visibility:visible}
+.menu a{font:400 32px/1.4 var(--serif);letter-spacing:0;text-transform:none;color:var(--gelo)}
+.marca{position:relative;z-index:2}.top.aberto{backdrop-filter:none;background:none}
+.hero{padding-top:100px}.hero .logo{width:160px;height:160px;margin-bottom:20px}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:16px 12px;gap:10px;font-size:14px}
+.dep{grid-template-columns:1fr;gap:36px}.dep .filme{max-width:340px;margin:0 auto}
+.drive a{grid-template-columns:1fr auto;gap:4px 16px}.drive span{grid-row:2}.drive u{text-align:right}
+.pe-g{grid-template-columns:1fr;gap:36px}}
+@media(max-width:520px){
+.exp,.exp:nth-child(even){grid-template-columns:1fr}.exp:nth-child(even) .exp-f{order:0}.exp-f{height:280px}.exp-t{padding:22px 20px 26px}
+.bens{grid-template-columns:1fr}.ben{padding:26px 24px}.faixa b{font-size:42px}
+.fila{--n:1}
+.cta{width:100%;padding-inline:16px}.hist:before{font-size:260px;top:-20px}
+.pe-b{flex-direction:column;align-items:flex-start}}
+/* NATAL: para voltar ao normal, apagar este bloco, a .aviso, a .luzes, a .neve, a .festas e o script "natal" */
+.aviso{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:4px 16px;background:#8f1016;color:#fff;font-size:14px;line-height:1.3;text-align:center;transition:background .3s}
+.aviso:hover{background:#a5141b}.aviso b{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.luzes.fora{opacity:0}.luzes{transition:opacity .4s;position:absolute;top:100%;left:0;right:0;height:34px;margin-top:-2px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'120'%20height%3D'34'%3E%3Cpath%20d%3D'M0%201Q60%2019%20120%201'%20fill%3D'none'%20stroke%3D'%235b4330'%20stroke-width%3D'1.5'%2F%3E%3C%2Fsvg%3E") center top/120px 34px repeat-x}
+.luzes:before,.luzes:after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'120'%20height%3D'34'%3E%3Cdefs%3E%3CradialGradient%20id%3D'g'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%23ffb84d'%20stop-opacity%3D'.75'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23ffb84d'%20stop-opacity%3D'0'%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D'30'%20cy%3D'17'%20r%3D'15'%20fill%3D'url(%23g)'%2F%3E%3Crect%20x%3D'28'%20y%3D'8'%20width%3D'4'%20height%3D'4'%20rx%3D'1'%20fill%3D'%233b2a1c'%2F%3E%3Cellipse%20cx%3D'30'%20cy%3D'17'%20rx%3D'3.6'%20ry%3D'5.6'%20fill%3D'%23ffd27a'%2F%3E%3C%2Fsvg%3E") center top/120px 34px repeat-x;animation:pisca 3.2s ease-in-out infinite}
+.luzes:after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'120'%20height%3D'34'%3E%3Cdefs%3E%3CradialGradient%20id%3D'g'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%23ff4b4b'%20stop-opacity%3D'.75'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23ff4b4b'%20stop-opacity%3D'0'%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D'90'%20cy%3D'17'%20r%3D'15'%20fill%3D'url(%23g)'%2F%3E%3Crect%20x%3D'88'%20y%3D'8'%20width%3D'4'%20height%3D'4'%20rx%3D'1'%20fill%3D'%233b2a1c'%2F%3E%3Cellipse%20cx%3D'90'%20cy%3D'17'%20rx%3D'3.6'%20ry%3D'5.6'%20fill%3D'%23e8323a'%2F%3E%3C%2Fsvg%3E");animation-delay:-1.6s}
+@keyframes pisca{50%{opacity:.35}}
+.neve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-in{position:relative;z-index:1}
+html{scroll-padding-top:112px}.hero{padding-top:164px}
+.cta.natal{background:#b8151d;color:#fff}.cta.natal:hover{background:#d01c25}
+.festas{border-top:1px solid #262626;margin-top:48px;padding-top:32px;text-align:center;font:italic 400 clamp(20px,2vw,24px)/1.5 var(--serif);color:var(--gelo);text-wrap:balance}
+@media(max-width:800px){.hero{padding-top:148px}}
+@media(max-width:520px){.aviso{font-size:13px}.aviso i{display:none}}
+.aviso i{font-style:normal}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.esteira{overflow-x:auto}}
 </style>
-<script>
-  /* Aplica o estado "coberto" antes da primeira pintura quando chegamos via
-     transição, para a cortina já aparecer cobrindo (sem flash). */
-  (function(){
-    try{
-      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if(!reduce && sessionStorage.getItem('pt-nav')==='1'){ document.documentElement.classList.add('pt-cover'); }
-    }catch(e){}
-  })();
-</script>
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
-<div style="background:#FFFFFF;">
-  <div class="pt-overlay" aria-hidden="true"></div>
+<body id="topo">
+<header class="top"><a class="aviso" href="https://wa.me/5517997550146?text=Quero%20agendar%20um%20hor%C3%A1rio%2C%20vim%20pelo%20site." target="_blank" rel="noopener"><span>Chegue no Natal com o visual em dia.</span> <b>Agende<i> seu horário</i></b></a><div class="luzes" aria-hidden="true"></div><div class="wrap">
+<a class="marca" href="#topo" aria-label="New House Barber, início"><span class="logo"><img src="assets/logo-natal.webp" alt=""></span>New House Barber</a>
+<nav class="menu" id="menu" aria-label="Principal"><a href="#profissional">Barbeiro</a><a href="#experiencias">Serviços</a><a href="#pacotes">Preços</a><a href="escola-de-barbeiros.html">Escola</a><a href="produtos.html">Produtos</a></nav>
+<button class="burger" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
+</div></header>
+<main>
+<section class="hero"><img class="hero-bg" src="assets/sobre-1.webp" alt="">
+<canvas class="neve" aria-hidden="true"></canvas>
+<div class="hero-in">
+<div class="logo"><img src="assets/logo-natal.webp" alt="New House Barber"></div>
+<h1>Seu estilo merece<br>uma casa nova.</h1>
+<p class="hero-p">Corte, barba e cuidado masculino em Santa Fé do Sul. Cortes a partir de R$ 29,90.</p>
+<div class="filme"><video id="vsl" src="assets/experiencia/depoimento.mp4" poster="assets/experiencia/depoimento-poster.jpg" muted loop playsinline autoplay aria-label="Vídeo de apresentação da New House Barber"></video><button class="som" type="button" aria-label="Ativar som"><span class="ic" aria-hidden="true">volume_off</span><b>Ativar som</b></button></div>
+<div><a class="btn cta natal" href="https://wa.me/5517997550146?text=Quero%20agendar%20um%20hor%C3%A1rio%2C%20vim%20pelo%20site." target="_blank" rel="noopener">Agendar agora</a></div>
+</div><div class="fio" aria-hidden="true"></div></section>
 
-  <!-- ===== HEADER ===== -->
-  <header id="topo" style="background:#FFFFFF; border-bottom:1px solid #E4E4E2;">
+<section class="sec light" id="casa"><div class="casa rv">
+<h2 class="t">Sua barbearia em <em>Santa Fé do Sul</em></h2>
+<p class="lema">Qualidade, estilo e cuidado em cada atendimento.</p><div class="risco"></div>
+<div class="card">
+<div class="faixa"><span class="logo"><img src="assets/logo-natal.webp" alt=""></span><b aria-hidden="true">SANTA<br>FÉ</b></div>
+<div class="dados"><h3>New House Barber</h3><p class="end">Rua Oito, 430, Santa Fé do Sul - SP, 15775-000</p>
+<dl class="horas"><dt>Segunda a sexta</dt><dd>08:00 às 19:00</dd><dt>Sábado</dt><dd>08:00 às 16:00</dd></dl>
+<p>Um espaço limpo e bem cuidado, com lavatório, vapor de ozônio e luz pensada para você desligar do dia enquanto cuida do visual.</p>
+<div data-car><div class="fotos"><img src="assets/sobre-1.webp" alt="Cadeiras e espelhos da New House Barber" class="on"><img src="assets/sobre-2.webp" alt="Barbearia com iluminação azul" loading="lazy"><img src="assets/hero-card2-wide.jpg" alt="Atendimento no lavatório" loading="lazy"><img src="assets/sobre-3.webp" alt="Cadeira com a capa New House" loading="lazy"><button class="arr prev" type="button" aria-label="Foto anterior">❮</button><button class="arr next" type="button" aria-label="Próxima foto">❯</button></div>
+<div class="minis"><button type="button" aria-label="Ver foto 1" class="on"><img src="assets/sobre-1.webp" alt="" loading="lazy"></button><button type="button" aria-label="Ver foto 2"><img src="assets/sobre-2.webp" alt="" loading="lazy"></button><button type="button" aria-label="Ver foto 3"><img src="assets/hero-card2-wide.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Ver foto 4"><img src="assets/sobre-3.webp" alt="" loading="lazy"></button></div></div>
+<a class="btn b1" href="https://wa.me/5517997550146?text=Quero%20agendar%20um%20hor%C3%A1rio%2C%20vim%20pelo%20site." target="_blank" rel="noopener">Agendar horário</a><a class="btn b2" href="https://maps.google.com/maps?cid=15978424668356322752" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">location_on</span>Como chegar</a></div>
+<div class="prof" id="profissional"><h3>Quem cuida do seu visual</h3>
+<div class="retrato"><img src="assets/barbeiro-felipe-boscolo-semfundo-v2.png" alt="Felipe Boscolo, barbeiro da New House Barber" loading="lazy"></div>
+<div class="ficha"><strong>Felipe Boscolo</strong><ul><li><b>Tesoura:</b> cortes personalizados com acabamento refinado.</li><li><b>Degradê fade:</b> transições suaves e bem definidas.</li><li><b>Barba:</b> modelagem que valoriza o formato do rosto.</li></ul></div></div>
+</div></div></section>
 
-    <div class="header-row" style="max-width:1180px; margin:0 auto; padding:16px 24px 18px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:20px;">
-      <img class="header-logo-mobile" src="assets/logo.jpg" alt="New House Barber" style="display:none; width:26px; height:26px; border-radius:50%; object-fit:cover;">
-      <nav class="header-nav" style="display:flex; align-items:center; gap:26px; font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:1.6px; text-transform:uppercase;">
-        <img src="assets/logo.jpg" alt="New House Barber" style="width:34px; height:34px; border-radius:50%; object-fit:cover; flex:0 0 auto;">
-        <a href="#" style="color:#141414; padding-bottom:4px; border-bottom:1.5px solid #141414;">Home</a>
-        <a href="#servicos" style="color:#6B6B6B;">Serviços</a>
-        <a href="#pacotes" style="color:#6B6B6B;">Preços</a>
-        <a href="escola-de-barbeiros.html" style="color:#6B6B6B;">Escola</a>
-        <a href="produtos.html" style="color:#6B6B6B;">Produtos</a>
-        <a href="https://chat.whatsapp.com/LxnzJGMdPTo1pbNoj823ME" target="_blank" rel="noopener noreferrer" style="color:#6B6B6B;">Comunidade</a>
-      </nav>
-      <a href="#" style="display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center;">
-        <span class="header-brand" style="display:block; text-align:center; font-family:'Oswald',sans-serif; font-weight:600; font-size:19px; letter-spacing:2.5px; color:#141414; white-space:nowrap;">NEW HOUSE BARBER</span>
-        <span class="header-subtitle" style="font-family:'Barlow',sans-serif; font-size:9.5px; letter-spacing:6px; color:#8C8C8C; text-transform:uppercase;">Barbearia Masculina</span>
-      </a>
-      <div style="display:flex; justify-content:flex-end; align-items:center; gap:18px;">
-        <nav class="header-nav" style="display:flex; align-items:center; gap:26px; font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:1.6px; text-transform:uppercase;">
-          <a href="#contato" style="color:#6B6B6B;">Contato</a>
-        </nav>
-        <a href="tel:+5517997550146" style="display:inline-flex; align-items:center; gap:9px; color:#141414; font-family:'Oswald',sans-serif; font-weight:600; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; white-space:nowrap;">
-          <span>☎</span> <span class="header-phone-text">+55 17 99755-0146</span>
-        </a>
-      </div>
-    </div>
-  </header>
+<section class="sec dark" id="experiencias"><h2 class="t rv">Três cuidados, <em>uma só cadeira</em></h2>
+<div class="exps"><article class="exp rv"><div class="exp-f"><img src="assets/corte-novo-recorte.jpg" alt="Cliente com corte finalizado" loading="lazy"></div><div class="exp-t"><small>1 - Corte New House</small><h3>O corte completo</h3><p>Corte personalizado com lavagem, hidratação profunda e finalização com produtos premium.</p></div></article><article class="exp rv"><div class="exp-f"><img src="assets/barba.jpg" alt="Barba sendo alinhada na cadeira" loading="lazy"></div><div class="exp-t"><small>2 - Barba New House</small><h3>Barba com toalha quente</h3><p>Modelagem, alinhamento e acabamento, com toalha quente e tratamento.</p></div></article><article class="exp rv"><div class="exp-f"><img src="assets/sobre/ozonio-foto-2.jpg" alt="Atendimento com vapor de ozônio" loading="lazy"></div><div class="exp-t"><small>3 - Vapor de ozônio</small><h3>O ritual que relaxa</h3><p>O vapor morno amolece os pelos e deixa a preparação para o barbear mais confortável.</p></div></article></div></section>
 
-  <!-- ===== HERO ===== -->
-  <section class="hero-sec" style="position:relative; background:#F7F7F5; min-height:640px; overflow:hidden;">
-    <div class="hero-content" style="position:relative; max-width:1180px; margin:0 auto; padding:70px 24px 130px; width:100%;">
-      <!-- Menu de navegação — visível somente no mobile (≤640px), posicionado no
-           topo do hero. Desktop e tablet mantêm display:none e usam a nav do
-           cabeçalho, inalterada. -->
-      <nav class="mobile-nav" aria-label="Navegação">
-        <a href="#topo">Home</a>
-        <a href="#servicos">Serviços</a>
-        <a href="#pacotes">Preços</a>
-        <a href="escola-de-barbeiros.html">Escola</a>
-        <a href="produtos.html">Produtos</a>
-        <a href="https://chat.whatsapp.com/LxnzJGMdPTo1pbNoj823ME" target="_blank" rel="noopener noreferrer">Comunidade</a>
-      </nav>
-      <div class="hero-text" style="max-width:560px;">
-        <!-- Dois painéis de texto empilhados na mesma célula (grid): o carrossel
-             alterna entre eles junto com a foto. Slide 1 = "Seu Estilo";
-             Slide 2 = hero da Escola de Barbeiros (transportado). O painel
-             inativo fica opacity:0 + pointer-events:none, sem capturar cliques. -->
-        <div style="display:grid;">
-          <div class="hero-panel" data-panel="0" style="grid-area:1 / 1; opacity:1; pointer-events:auto; transition:opacity .5s ease;">
-            <h1 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:clamp(48px,8vw,86px); line-height:0.94; letter-spacing:1px; text-transform:uppercase;">
-              <span style="color:#141414;">Seu próximo corte<br>começa aqui.</span>
-            </h1>
-            <p style="font-family:'Dancing Script',cursive; font-size:clamp(30px,4.5vw,46px); color:#3A3A3A; margin-top:22px; line-height:1;">Cortes a partir de R$ 29,90</p>
-            <p style="font-family:'Barlow',sans-serif; font-size:16px; color:#5A5A5A; margin-top:20px; max-width:400px; line-height:1.6;">Estilo, qualidade e aquele visual renovado que você merece. Encontre seu estilo com cortes a partir de R$ 29,90.</p>
-            <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:32px;">
-              <a href="https://wa.me/5517997550146?text=Ol%C3%A1!%20Vim%20do%20site%20e%20gostaria%20de%20ver%20o%20cat%C3%A1logo%20de%20cortes%2C%20por%20favor." target="_blank" rel="noopener" class="hero-btn hero-btn-promo" style="display:inline-flex; align-items:center; gap:10px; background:#141414; color:#FFFFFF; font-family:'Oswald',sans-serif; font-weight:600; font-size:14px; letter-spacing:1.5px; text-transform:uppercase; padding:15px 28px;">Ver Catálogo <span>→</span></a>
-            </div>
-          </div>
-          <div class="hero-panel" data-panel="1" style="grid-area:1 / 1; opacity:0; pointer-events:none; transition:opacity .5s ease;">
-            <h1 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:clamp(48px,8vw,86px); line-height:0.94; letter-spacing:1px; text-transform:uppercase;">
-              <span id="hero-headline-0" style="color:#141414;">Seu Estilo.<br>Sua Presença.</span>
-            </h1>
-            <p style="font-family:'Dancing Script',cursive; font-size:clamp(30px,4.5vw,46px); color:#3A3A3A; margin-top:22px; line-height:1;">Seu melhor visual começa aqui.</p>
-            <p style="font-family:'Barlow',sans-serif; font-size:16px; color:#5A5A5A; margin-top:20px; max-width:400px; line-height:1.6;">Experiência premium em cortes, barba e cuidados masculinos.</p>
-            <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:32px;">
-              <a href="https://wa.me/5517997550146?text=Quero%20agendar%20um%20hor%C3%A1rio%2C%20vim%20pelo%20site." target="_blank" rel="noopener" class="hero-btn" style="display:inline-flex; align-items:center; gap:10px; background:#141414; color:#FFFFFF; font-family:'Oswald',sans-serif; font-weight:600; font-size:14px; letter-spacing:1.5px; text-transform:uppercase; padding:15px 28px;">Agendar Horário <span>→</span></a>
-            </div>
-          </div>
-          <div class="hero-panel" data-panel="2" style="grid-area:1 / 1; opacity:0; pointer-events:none; transition:opacity .5s ease;">
-            <h1 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:clamp(40px,6.4vw,68px); line-height:0.96; letter-spacing:1px; text-transform:uppercase;"><span class="shimmer-text">Escola de Barbeiros</span></h1>
-            <p style="font-family:'Dancing Script',cursive; font-size:clamp(28px,4.3vw,44px); color:#3A3A3A; margin-top:20px; line-height:1;">Muito além do corte.</p>
-            <p style="font-family:'Barlow',sans-serif; font-size:16px; color:#5A5A5A; margin-top:20px; max-width:400px; line-height:1.6;">Uma formação para construir uma profissão, uma marca e um negócio.</p>
-            <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:32px;">
-              <a href="escola-de-barbeiros.html" class="hero-btn" style="display:inline-flex; align-items:center; gap:10px; background:#141414; color:#FFFFFF; font-family:'Oswald',sans-serif; font-weight:600; font-size:14px; letter-spacing:1.5px; text-transform:uppercase; padding:15px 28px;">Conheça a Escola de Barbeiros <span>→</span></a>
-            </div>
-          </div>
-          <div class="hero-panel" data-panel="3" style="grid-area:1 / 1; opacity:0; pointer-events:none; transition:opacity .5s ease;">
-            <h1 style="font-family:'Oswald',sans-serif; font-weight:700; font-size:clamp(40px,6.4vw,68px); line-height:0.96; letter-spacing:1px; text-transform:uppercase;"><span class="shimmer-text">Produtos New House</span></h1>
-            <p style="font-family:'Dancing Script',cursive; font-size:clamp(28px,4.3vw,44px); color:#3A3A3A; margin-top:20px; line-height:1;">Cuidado que começa aqui.</p>
-            <p style="font-family:'Barlow',sans-serif; font-size:16px; color:#5A5A5A; margin-top:20px; max-width:400px; line-height:1.6;">Os produtos que fazem parte da experiência New House, a mesma qualidade que usamos em cada atendimento.</p>
-            <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:32px;">
-              <a href="produtos.html" class="hero-btn" style="display:inline-flex; align-items:center; gap:10px; background:#141414; color:#FFFFFF; font-family:'Oswald',sans-serif; font-weight:600; font-size:14px; letter-spacing:1.5px; text-transform:uppercase; padding:15px 28px;">Ver Catálogo Completo <span>→</span></a>
-            </div>
-          </div>
-        </div>
-        <div class="hero-dots" style="display:flex; gap:10px; margin-top:36px;">
-          <button type="button" class="hero-dot" data-dot="0" aria-label="Slide 1" style="width:16px; height:16px; padding:0; border:none; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center;"><span style="width:7px; height:7px; border-radius:50%; background:#141414; transform:scale(1.3); transition:all .3s ease; display:block;"></span></button>
-          <button type="button" class="hero-dot" data-dot="1" aria-label="Slide 2" style="width:16px; height:16px; padding:0; border:none; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center;"><span style="width:7px; height:7px; border-radius:50%; background:#D8D8D6; transform:scale(1); transition:all .3s ease; display:block;"></span></button>
-          <button type="button" class="hero-dot" data-dot="2" aria-label="Slide 3" style="width:16px; height:16px; padding:0; border:none; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center;"><span style="width:7px; height:7px; border-radius:50%; background:#D8D8D6; transform:scale(1); transition:all .3s ease; display:block;"></span></button>
-          <button type="button" class="hero-dot" data-dot="3" aria-label="Slide 4" style="width:16px; height:16px; padding:0; border:none; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center;"><span style="width:7px; height:7px; border-radius:50%; background:#D8D8D6; transform:scale(1); transition:all .3s ease; display:block;"></span></button>
-        </div>
-      </div>
-    </div>
+<section class="sec light" id="pacotes"><div class="wrap"><h2 class="t rv">Pacotes para <em>o mês inteiro</em></h2><p class="sub rv">Feche quatro atendimentos de uma vez e mantenha o visual em dia.</p>
+<div class="packs"><article class="pack rv"><h3>Pacote Prata</h3><div class="preco">R$ 220,00</div><div class="cond">à vista, ou até 4x de R$ 55,00 + taxa da maquininha</div><ul><li>4 cortes de cabelo</li><li>Lavagem no lavatório</li><li>Hidratação profunda</li><li>Finalização com produtos</li></ul><a class="btn b1" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20pacote%20Prata." target="_blank" rel="noopener">Agendar Pacote Prata</a></article><article class="pack rv top1"><h3>Pacote Ouro<span>Mais popular</span></h3><div class="preco">R$ 500,00</div><div class="cond">à vista, ou até 4x de R$ 125,00 + taxa da maquininha</div><ul><li>4 cortes com lavagem e hidratação</li><li>4 barboterapias</li><li>4 sobrancelhas</li><li>Brinde especial New House: pomada</li></ul><a class="btn b1" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20pacote%20Ouro." target="_blank" rel="noopener">Agendar Pacote Ouro</a></article><article class="pack rv"><h3>Pacote Bronze</h3><div class="preco">R$ 399,90</div><div class="cond">à vista, ou até 4x de R$ 99,98 + taxa da maquininha</div><ul><li>4 cortes com lavagem e hidratação</li><li>4 barbas completas</li><li>Acabamento e toalha quente</li></ul><a class="btn b1" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20pacote%20Bronze." target="_blank" rel="noopener">Agendar Pacote Bronze</a></article></div>
+<div class="drive rv"><h3>Pacotes Drive-Thru</h3><a href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20pacote%20Drive%20House." target="_blank" rel="noopener"><b>Drive House</b><span>4 cortes e 4 barbas</span><i>R$ 299,90</i><u>Agendar</u></a><a href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20pacote%20Drive%204%20Cortes." target="_blank" rel="noopener"><b>Drive 4 Cortes</b><span>4 cortes de cabelo</span><i>R$ 169,90</i><u>Agendar</u></a><a href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20pacote%20Drive%204%20Barbas." target="_blank" rel="noopener"><b>Drive 4 Barbas</b><span>4 barbas</span><i>R$ 139,90</i><u>Agendar</u></a></div></div></section>
 
-    <div class="hero-media-col" style="position:absolute; top:0; right:0; bottom:0; width:56%; overflow:hidden;">
-      <div class="hero-slide" data-slide="0" style="position:absolute; inset:0; opacity:1; transition:opacity .5s ease; background:#F7F7F5; display:flex; align-items:center; justify-content:center;">
-        <img src="assets/hero-corte-novo.jpg" alt="Corte de cabelo na New House Barber" fetchpriority="high" decoding="async" style="width:100%; height:100%; object-fit:contain; object-position:center;">
-      </div>
-      <div class="hero-slide" data-slide="1" style="position:absolute; inset:0; opacity:0; transition:opacity .5s ease; display:flex; align-items:center; justify-content:center; background:#F7F7F5;">
-        <picture>
-          <source media="(min-width:901px)" srcset="assets/hero-card1-desktop.webp">
-          <img src="assets/hero-card1-mobile.webp" alt="New House Barber" decoding="async" style="width:100%; height:100%; object-fit:contain; object-position:center;">
-        </picture>
-      </div>
-      <div class="hero-slide" data-slide="2" style="position:absolute; inset:0; opacity:0; transition:opacity .5s ease; display:flex; align-items:center; justify-content:center; background:#F7F7F5;">
-        <img src="assets/hero-formatura-escola.jpg" alt="Turma formada na Escola de Barbeiros New House" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:contain; object-position:center;">
-      </div>
-      <div class="hero-slide" data-slide="3" style="position:absolute; inset:0; opacity:0; transition:opacity .5s ease; display:flex; align-items:center; justify-content:center; background:#F7F7F5;">
-        <img src="assets/produtos/yggi-balm-barber.jpg" alt="Balm Barber, YGGI For Men" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:contain; object-position:center;">
-      </div>
-      <div class="hero-media-legacy-fade" style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(247,247,245,1) 0%, rgba(247,247,245,0) 38%);"></div>
-    </div>
+<section class="sec white" id="galeria"><h2 class="t rv">Galeria <em>New House</em></h2>
+<div class="gal rv"><div class="jan"><div class="fila"><img src="assets/barba.jpg" alt="Barba sendo alinhada"><img src="assets/sobre-1.webp" alt="Interior da New House Barber"><img src="assets/sobre/experiencias-1.jpg" alt="Barbeiro finalizando a barba de um cliente"><img src="assets/hero-card3-wide.jpg" alt="Lavagem com iluminação azul"><img src="assets/sobre/ozonio-foto-2.jpg" alt="Atendimento com vapor de ozônio"></div></div><button class="arr prev" type="button" aria-label="Foto anterior">❮</button><button class="arr next" type="button" aria-label="Próxima foto">❯</button></div></section>
 
-    <script>
-      (function(){
-        var slides = document.querySelectorAll('.hero-slide');
-        var dots = document.querySelectorAll('.hero-dot');
-        var panels = document.querySelectorAll('.hero-panel');
-        var current = 0, timer;
-        function show(i){
-          current = i;
-          slides.forEach(function(s){ s.style.opacity = (+s.dataset.slide === i) ? '1' : '0'; });
-          panels.forEach(function(p){
-            var on = +p.dataset.panel === i;
-            p.style.opacity = on ? '1' : '0';
-            p.style.pointerEvents = on ? 'auto' : 'none';
-          });
-          dots.forEach(function(d){
-            var span = d.querySelector('span');
-            var active = +d.dataset.dot === i;
-            span.style.background = active ? '#141414' : '#D8D8D6';
-            span.style.transform = active ? 'scale(1.3)' : 'scale(1)';
-          });
-        }
-        function next(){ show((current+1) % slides.length); }
-        function restart(){ clearInterval(timer); timer = setInterval(next, 5000); }
-        dots.forEach(function(d){
-          d.addEventListener('click', function(){ show(+d.dataset.dot); restart(); });
-        });
-        restart();
-      })();
-    </script>
-    <script>
-      /* O efeito shimmer do título do 1º hero ("Seu Estilo. Sua Presença.")
-         só é ativado DEPOIS que a fonte (Oswald) termina de carregar e a
-         página já pintou — em vez de já nascer com a classe shimmer-text.
-         O título é o maior elemento acima da dobra e é o único painel do
-         hero visível no primeiro paint; aplicar a classe (que usa
-         background-clip:text + gradiente animado) antes da fonte carregar
-         podia, em alguns navegadores, pintar o gradiente por um instante
-         sem o recorte do texto (um "quadro" cru de cor), visto como
-         barras piscando ao abrir o site. Ativando só depois de estável,
-         o efeito aparece normalmente, sem esse piscar inicial. */
-      (function(){
-        var el = document.getElementById('hero-headline-0');
-        if(!el) return;
-        var done = false;
-        function activate(){
-          if(done) return;
-          done = true;
-          el.classList.add('shimmer-text');
-          el.style.color = '';
-        }
-        if(document.fonts && document.fonts.ready){
-          document.fonts.ready.then(function(){
-            requestAnimationFrame(function(){ requestAnimationFrame(activate); });
-          });
-        } else {
-          window.addEventListener('load', function(){ setTimeout(activate, 300); });
-        }
-        setTimeout(activate, 1500); // segurança: nunca deixa de ativar
-      })();
-    </script>
+<section class="sec light" id="beneficios"><div class="wrap"><h2 class="t rv">O que muda quando você <em>senta na cadeira</em></h2>
+<div class="bens"><article class="ben rv"><div><h3>Corte do seu jeito</h3><p>Pensado para o seu estilo e o formato do seu rosto.</p></div><span class="ic" aria-hidden="true">content_cut</span></article><article class="ben rv"><div><h3>Uma pausa de verdade</h3><p>Toalha quente, vapor e um ambiente preparado para relaxar.</p></div><span class="ic" aria-hidden="true">spa</span></article><article class="ben rv"><div><h3>Rapidez no Drive-Thru</h3><p>O padrão New House para quem está com o dia corrido.</p></div><span class="ic" aria-hidden="true">bolt</span></article><article class="ben rv"><div><h3>Cuidado que vai para casa</h3><p>Os produtos usados no atendimento também estão à venda.</p></div><span class="ic" aria-hidden="true">storefront</span></article></div></div></section>
 
+<section class="sec dark" id="escola"><h2 class="t rv">Escola de Barbeiros, <em>muito além do corte</em></h2><p class="sub rv">Uma formação para quem quer construir uma profissão, uma marca e um negócio.</p>
+<div class="tiles rv"><div class="tile"><span class="ic" aria-hidden="true">content_cut</span>Técnica</div><div class="tile"><span class="ic" aria-hidden="true">campaign</span>Marketing digital</div><div class="tile"><span class="ic" aria-hidden="true">star</span>Posicionamento</div><div class="tile"><span class="ic" aria-hidden="true">handshake</span>Atendimento e vendas</div><div class="tile"><span class="ic" aria-hidden="true">insights</span>Gestão</div><div class="tile"><span class="ic" aria-hidden="true">workspace_premium</span>Marca e identidade</div></div>
+<div class="centro"><a class="btn cta" href="escola-de-barbeiros.html">Conhecer a escola</a></div></section>
 
-    <div class="hero-stats" style="position:absolute; left:0; right:0; bottom:0; border-top:1px solid #E4E4E2; background:#FFFFFF;">
-      <div style="max-width:1180px; margin:0 auto; padding:18px 24px; display:flex; flex-wrap:wrap; justify-content:center; gap:38px;">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <span style="color:#141414; font-size:22px;">◈</span>
-          <div><div style="font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:1.2px; text-transform:uppercase; color:#141414;">Barbeiros Especializados</div><div style="font-family:'Barlow',sans-serif; font-size:12px; color:#8C8C8C;">Profissionais certificados</div></div>
-        </div>
-        <div style="display:flex; align-items:center; gap:12px;">
-          <span style="color:#141414; font-size:22px;">◈</span>
-          <div><div style="font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:1.2px; text-transform:uppercase; color:#141414;">Produtos Premium</div><div style="font-family:'Barlow',sans-serif; font-size:12px; color:#8C8C8C;">Marcas de alta qualidade</div></div>
-        </div>
-        <div style="display:flex; align-items:center; gap:12px;">
-          <span style="color:#141414; font-size:22px;">◈</span>
-          <div><div style="font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:1.2px; text-transform:uppercase; color:#141414;">Ambiente Limpo e Seguro</div><div style="font-family:'Barlow',sans-serif; font-size:12px; color:#8C8C8C;">Higiene garantida</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="sec white" id="atendimento"><div class="dep rv"><div><h2 class="t">O cuidado em <em>cada detalhe</em></h2><p>Veja como é ser recebido na New House, da bebida servida na cadeira até o fim do atendimento.</p><a class="btn linha" href="https://maps.google.com/maps?cid=15978424668356322752" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">star</span>Ver no Google</a></div>
+<div class="filme"><video id="ambiente" src="assets/experiencia/ambiente-som.mp4" poster="assets/experiencia/ambiente-poster.jpg" muted loop playsinline preload="none" aria-label="Vídeo do atendimento na New House Barber"></video><button class="som" type="button" aria-label="Ativar som"><span class="ic" aria-hidden="true">volume_off</span><b>Ativar som</b></button></div></div></section>
 
-  <!-- ===== SERVIÇOS ===== -->
-  <section id="servicos" class="reveal" style="max-width:1180px; margin:0 auto; padding:28px 24px 0;">
-    <div style="background:#F7F7F5; border:1px solid #E4E4E2; display:flex; flex-wrap:wrap;">
-      <div class="svc-intro" style="flex:0 0 210px; min-width:190px; padding:30px 26px; border-right:1px solid #E4E4E2;">
-        <h3 style="font-family:'Oswald',sans-serif; font-weight:600; font-size:26px; line-height:1.05; letter-spacing:1px; text-transform:uppercase; color:#141414;">Nossos<br>Serviços</h3>
-        <p style="font-family:'Barlow',sans-serif; font-size:12.5px; color:#6B6B6B; margin-top:12px; line-height:1.6;">Explore toda a nossa gama de serviços de grooming premium.</p>
-        <a href="https://wa.me/5517997550146?text=%F0%9F%92%88%20Quero%20conhecer%20os%20servi%C3%A7os%20da%20New%20House%20Barber." target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:1.4px; text-transform:uppercase; color:#141414; margin-top:20px;">Ver todos os serviços <span>→</span></a>
-      </div>
+<section class="sec light" id="produtos"><h2 class="t rv">Leve o cuidado <em>para casa</em></h2>
+<div class="esteira"><div class="trilho"><a class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Leave-in%2C%20YGGI%20For%20Men." target="_blank" rel="noopener"><img src="assets/produtos/yggi-leavein.jpg" alt="Leave-in, YGGI For Men" loading="lazy"><span class="prod-n">Leave-in</span><span class="prod-m">YGGI For Men</span><b>R$ 89,90</b></a><a class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20%C3%93leo%20Barber%2C%20YGGI%20For%20Men." target="_blank" rel="noopener"><img src="assets/produtos/yggi-oleo-barber.jpg" alt="Óleo Barber, YGGI For Men" loading="lazy"><span class="prod-n">Óleo Barber</span><span class="prod-m">YGGI For Men</span><b>R$ 49,90</b></a><a class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Balm%20Barber%2C%20YGGI%20For%20Men." target="_blank" rel="noopener"><img src="assets/produtos/yggi-balm-barber.jpg" alt="Balm Barber, YGGI For Men" loading="lazy"><span class="prod-n">Balm Barber</span><span class="prod-m">YGGI For Men</span><b>R$ 59,90</b></a><a class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Pasta%20Neutra%2C%20YGGI%20For%20Men." target="_blank" rel="noopener"><img src="assets/produtos/yggi-pasta-neutra.jpg" alt="Pasta Neutra, YGGI For Men" loading="lazy"><span class="prod-n">Pasta Neutra</span><span class="prod-m">YGGI For Men</span><b>R$ 49,90</b></a><a class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Pasta%20Matte%2C%20YGGI%20For%20Men." target="_blank" rel="noopener"><img src="assets/produtos/yggi-pasta-matte.jpg" alt="Pasta Matte, YGGI For Men" loading="lazy"><span class="prod-n">Pasta Matte</span><span class="prod-m">YGGI For Men</span><b>R$ 49,90</b></a><a aria-hidden="true" class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Leave-in%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" tabindex="-1"><img src="assets/produtos/yggi-leavein.jpg" alt="" loading="lazy"><span class="prod-n">Leave-in</span><span class="prod-m">YGGI For Men</span><b>R$ 89,90</b></a><a aria-hidden="true" class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20%C3%93leo%20Barber%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" tabindex="-1"><img src="assets/produtos/yggi-oleo-barber.jpg" alt="" loading="lazy"><span class="prod-n">Óleo Barber</span><span class="prod-m">YGGI For Men</span><b>R$ 49,90</b></a><a aria-hidden="true" class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Balm%20Barber%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" tabindex="-1"><img src="assets/produtos/yggi-balm-barber.jpg" alt="" loading="lazy"><span class="prod-n">Balm Barber</span><span class="prod-m">YGGI For Men</span><b>R$ 59,90</b></a><a aria-hidden="true" class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Pasta%20Neutra%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" tabindex="-1"><img src="assets/produtos/yggi-pasta-neutra.jpg" alt="" loading="lazy"><span class="prod-n">Pasta Neutra</span><span class="prod-m">YGGI For Men</span><b>R$ 49,90</b></a><a aria-hidden="true" class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Pasta%20Matte%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" tabindex="-1"><img src="assets/produtos/yggi-pasta-matte.jpg" alt="" loading="lazy"><span class="prod-n">Pasta Matte</span><span class="prod-m">YGGI For Men</span><b>R$ 49,90</b></a><a aria-hidden="true" class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Leave-in%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" tabindex="-1"><img src="assets/produtos/yggi-leavein.jpg" alt="" loading="lazy"><span class="prod-n">Leave-in</span><span class="prod-m">YGGI For Men</span><b>R$ 89,90</b></a><a aria-hidden="true" class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20%C3%93leo%20Barber%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" tabindex="-1"><img src="assets/produtos/yggi-oleo-barber.jpg" alt="" loading="lazy"><span class="prod-n">Óleo Barber</span><span class="prod-m">YGGI For Men</span><b>R$ 49,90</b></a><a aria-hidden="true" class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Balm%20Barber%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" tabindex="-1"><img src="assets/produtos/yggi-balm-barber.jpg" alt="" loading="lazy"><span class="prod-n">Balm Barber</span><span class="prod-m">YGGI For Men</span><b>R$ 59,90</b></a><a aria-hidden="true" class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Pasta%20Neutra%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" tabindex="-1"><img src="assets/produtos/yggi-pasta-neutra.jpg" alt="" loading="lazy"><span class="prod-n">Pasta Neutra</span><span class="prod-m">YGGI For Men</span><b>R$ 49,90</b></a><a aria-hidden="true" class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Pasta%20Matte%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" tabindex="-1"><img src="assets/produtos/yggi-pasta-matte.jpg" alt="" loading="lazy"><span class="prod-n">Pasta Matte</span><span class="prod-m">YGGI For Men</span><b>R$ 49,90</b></a><a aria-hidden="true" class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Leave-in%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" tabindex="-1"><img src="assets/produtos/yggi-leavein.jpg" alt="" loading="lazy"><span class="prod-n">Leave-in</span><span class="prod-m">YGGI For Men</span><b>R$ 89,90</b></a><a aria-hidden="true" class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20%C3%93leo%20Barber%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" tabindex="-1"><img src="assets/produtos/yggi-oleo-barber.jpg" alt="" loading="lazy"><span class="prod-n">Óleo Barber</span><span class="prod-m">YGGI For Men</span><b>R$ 49,90</b></a><a aria-hidden="true" class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Balm%20Barber%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" tabindex="-1"><img src="assets/produtos/yggi-balm-barber.jpg" alt="" loading="lazy"><span class="prod-n">Balm Barber</span><span class="prod-m">YGGI For Men</span><b>R$ 59,90</b></a><a aria-hidden="true" class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Pasta%20Neutra%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" tabindex="-1"><img src="assets/produtos/yggi-pasta-neutra.jpg" alt="" loading="lazy"><span class="prod-n">Pasta Neutra</span><span class="prod-m">YGGI For Men</span><b>R$ 49,90</b></a><a aria-hidden="true" class="prod" href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Pasta%20Matte%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" tabindex="-1"><img src="assets/produtos/yggi-pasta-matte.jpg" alt="" loading="lazy"><span class="prod-n">Pasta Matte</span><span class="prod-m">YGGI For Men</span><b>R$ 49,90</b></a></div></div>
+<button class="pausa" type="button">Pausar movimento</button>
+<div class="centro" style="margin-top:0"><a class="btn cta" href="produtos.html">Ver catálogo completo</a></div></section>
 
-      <div class="svc-grid">
-      <div style="flex:1 1 0; min-width:145px; padding:30px 20px; text-align:center; position:relative;">
-        <div style="position:absolute; top:30px; left:0; bottom:30px; width:2px; background:linear-gradient(to bottom,#C9A227,#A9812F);"></div>
-        <div style="color:#141414; display:flex; justify-content:center; margin-bottom:16px;">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.4" stroke="currentColor" stroke-width="1.3"/><circle cx="6" cy="18" r="2.4" stroke="currentColor" stroke-width="1.3"/><line x1="7.8" y1="7.6" x2="20" y2="18" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><line x1="7.8" y1="16.4" x2="20" y2="6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-        </div>
-        <div style="font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:1px; text-transform:uppercase; color:#141414; line-height:1.25;">CORTE NEW HOUSE</div>
-        <div style="font-family:'Barlow',sans-serif; font-size:11.5px; color:#6B6B6B; margin-top:9px; line-height:1.5;">Corte personalizado com lavagem, hidratação profunda com produtos premium e finalização.</div>
-        <div style="display:inline-block; margin-top:12px; font-family:'Oswald',sans-serif; font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:#A9812F; background:#F1E7CE; padding:4px 10px;">Premium</div>
-        <div style="position:absolute; top:30px; right:0; bottom:30px; width:2px; background:linear-gradient(to bottom,#C9A227,#A9812F);"></div>
-      </div>
+<section class="sec dark" id="duvidas"><div class="wrap faq"><h2 class="t rv">Perguntas antes <em>de agendar</em></h2>
+<div class="rv"><details name="faq"><summary>Como faço para agendar?<span class="ic" aria-hidden="true">add</span></summary><p>Toque em qualquer botão de agendamento. A conversa abre direto no WhatsApp da barbearia, no <a href="https://wa.me/5517997550146?text=Quero%20agendar%20um%20hor%C3%A1rio%2C%20vim%20pelo%20site." target="_blank" rel="noopener">(17) 99755-0146</a>.</p></details><details name="faq"><summary>O que está incluso no Corte New House?<span class="ic" aria-hidden="true">add</span></summary><p>Corte personalizado, lavagem, hidratação profunda com produtos premium e finalização.</p></details><details name="faq"><summary>O que é o Drive-Thru?<span class="ic" aria-hidden="true">add</span></summary><p>É o corte ou a barba com a técnica e o padrão New House, em um atendimento mais ágil e prático.</p></details><details name="faq"><summary>Posso parcelar os pacotes?<span class="ic" aria-hidden="true">add</span></summary><p>Sim. Os pacotes Prata, Ouro e Bronze podem ser divididos em até 4x, com acréscimo da taxa da maquininha.</p></details><details name="faq"><summary>Qual é o horário de funcionamento?<span class="ic" aria-hidden="true">add</span></summary><p>Segunda a sexta, das 08:00 às 19:00. Sábado, das 08:00 às 16:00.</p></details><details name="faq"><summary>Quero ser barbeiro. Vocês dão curso?<span class="ic" aria-hidden="true">add</span></summary><p>Sim. A Escola de Barbeiros New House ensina técnica, atendimento, marketing e gestão. <a href="escola-de-barbeiros.html">Conheça a escola</a>.</p></details></div></div></section>
 
-      <div style="flex:1 1 0; min-width:145px; padding:30px 20px; text-align:center; position:relative;">
-        <div style="color:#141414; display:flex; justify-content:center; margin-bottom:16px;">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="11" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><line x1="14" y1="8.5" x2="21" y2="15.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="20.5" cy="16.5" r="1.6" stroke="currentColor" stroke-width="1.3"/></svg>
-        </div>
-        <div style="font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:1px; text-transform:uppercase; color:#141414; line-height:1.25;">BARBA NEW HOUSE</div>
-        <div style="font-family:'Barlow',sans-serif; font-size:11.5px; color:#6B6B6B; margin-top:9px; line-height:1.5;">Modelagem, alinhamento, acabamento, corte, toalha quente e tratamento.</div>
-        <div style="display:inline-block; margin-top:12px; font-family:'Oswald',sans-serif; font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:#A9812F; background:#F1E7CE; padding:4px 10px;">Premium</div>
-        <div style="position:absolute; top:30px; right:0; bottom:30px; width:2px; background:linear-gradient(to bottom,#C9A227,#A9812F);"></div>
-      </div>
-
-      <div style="flex:1 1 0; min-width:145px; padding:30px 20px; text-align:center; position:relative;">
-        <div style="color:#141414; display:flex; justify-content:center; margin-bottom:16px;">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.4" stroke="currentColor" stroke-width="1.3"/><circle cx="6" cy="18" r="2.4" stroke="currentColor" stroke-width="1.3"/><line x1="7.8" y1="7.6" x2="20" y2="18" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><line x1="7.8" y1="16.4" x2="20" y2="6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-        </div>
-        <div style="font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:1px; text-transform:uppercase; color:#141414; line-height:1.25;">CORTE DRIVE-THRU</div>
-        <div style="font-family:'Barlow',sans-serif; font-size:11.5px; color:#6B6B6B; margin-top:9px; line-height:1.5;">Corte com a técnica e o padrão de qualidade New House, com agilidade e praticidade.</div>
-        <div style="display:inline-block; margin-top:12px; font-family:'Oswald',sans-serif; font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:#A9812F; background:#F1E7CE; padding:4px 10px;">Premium</div>
-        <div style="position:absolute; top:30px; right:0; bottom:30px; width:2px; background:linear-gradient(to bottom,#C9A227,#A9812F);"></div>
-      </div>
-
-      <div style="flex:1 1 0; min-width:145px; padding:30px 20px; text-align:center;">
-        <div style="color:#141414; display:flex; justify-content:center; margin-bottom:16px;">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="11" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><line x1="14" y1="8.5" x2="21" y2="15.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="20.5" cy="16.5" r="1.6" stroke="currentColor" stroke-width="1.3"/></svg>
-        </div>
-        <div style="font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:1px; text-transform:uppercase; color:#141414; line-height:1.25;">BARBA DRIVE-THRU</div>
-        <div style="font-family:'Barlow',sans-serif; font-size:11.5px; color:#6B6B6B; margin-top:9px; line-height:1.5;">Barba com a técnica e o padrão de qualidade New House, com agilidade e praticidade.</div>
-        <div style="display:inline-block; margin-top:12px; font-family:'Oswald',sans-serif; font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:#A9812F; background:#F1E7CE; padding:4px 10px;">Premium</div>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== NOSSOS BARBEIROS ===== -->
-  <section id="barbeiros" class="reveal" style="background:#FFFFFF; padding:64px 0 72px;">
-    <div style="max-width:1180px; margin:0 auto; padding:0 24px;">
-      <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:42px;">
-        <span style="height:1px; width:60px; background:#DADAD8;"></span>
-        <h2 style="font-family:'Oswald',sans-serif; font-weight:600; font-size:22px; letter-spacing:3px; text-transform:uppercase; color:#141414; text-align:center;">Nosso Barbeiro</h2>
-        <span style="height:1px; width:60px; background:#DADAD8;"></span>
-      </div>
-      <div class="barbeiros-wrap">
-        <div class="barbeiro-card">
-          <div class="barbeiro-photo"><img src="assets/barbeiro-felipe-boscolo-semfundo-v2.png" alt="Felipe Boscolo, barbeiro da New House Barber" loading="lazy" decoding="async"></div>
-          <div class="barbeiro-nome">Felipe Boscolo</div>
-        </div>
-
-        <div class="barbeiro-especialidades">
-          <div class="especialidade-card reveal">
-            <span class="especialidade-icone"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6.5" r="2.2"/><circle cx="6" cy="17.5" r="2.2"/><path d="M7.8 7.8L19 18.5M7.8 16.2L19 5.5"/></svg></span>
-            <div class="especialidade-titulo">Cortes na Tesoura</div>
-            <div class="especialidade-desc">Precisão nos detalhes, acabamento refinado e cortes personalizados que valorizam o estilo e a personalidade de cada cliente.</div>
-          </div>
-          <div class="especialidade-card reveal">
-            <span class="especialidade-icone"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.4" stroke-linecap="round"><path d="M4 6h16"/><path d="M5.5 6v9M8.2 6v9M10.9 6v9M13.6 6v9M16.3 6v9M19 6v9"/></svg></span>
-            <div class="especialidade-titulo">Degradê Fade</div>
-            <div class="especialidade-desc">Transições suaves, degradê bem definido e acabamento preciso para um visual moderno, alinhado e impecável.</div>
-          </div>
-          <div class="especialidade-card reveal">
-            <span class="especialidade-icone"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5h13c0 3.7-.5 7.6-2.5 10.6C14.5 18 13.3 19.3 12 19.3s-2.5-1.3-4-3.2c-2-3-2.5-6.9-2.5-10.6z"/></svg></span>
-            <div class="especialidade-titulo">Barba</div>
-            <div class="especialidade-desc">Modelagem e acabamento cuidadosos para valorizar o formato do rosto, proporcionando uma aparência elegante e bem cuidada.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== EXPERIÊNCIA NEW HOUSE — VAPORIZADOR DE OZÔNIO ===== -->
-  <section id="sobre" style="background:#F7F7F5;">
-  <div style="max-width:1180px; margin:0 auto; padding:64px 24px 0; display:flex; flex-wrap:wrap; gap:48px; align-items:center;">
-
-    <div class="sobre-media reveal" style="flex:1 1 440px; min-width:300px; position:relative; aspect-ratio:3/4; overflow:hidden; background:#0C0D16;">
-      <div class="ozonio-slide" data-slide="0" style="position:absolute; inset:0; opacity:1; transition:opacity 1s ease;">
-        <img src="assets/sobre/vaporizador-ozonio.jpg" alt="Tratamento com vaporizador de ozônio para barba na New House Barber" loading="lazy" decoding="async" style="display:block; width:100%; height:100%; object-fit:contain; object-position:center; cursor:zoom-in;">
-      </div>
-      <div class="ozonio-slide" data-slide="1" style="position:absolute; inset:0; opacity:0; transition:opacity 1s ease;">
-        <img src="assets/sobre/ozonio-foto-2.jpg" alt="Atendimento com vaporizador de ozônio na New House Barber" loading="lazy" decoding="async" style="display:block; width:100%; height:100%; object-fit:contain; object-position:center; cursor:zoom-in;">
-      </div>
-      <div class="ozonio-slide" data-slide="2" style="position:absolute; inset:0; opacity:0; transition:opacity 1s ease;">
-        <img src="assets/sobre/ozonio-foto-3.jpg" alt="Atendimento com vaporizador de ozônio na New House Barber" loading="lazy" decoding="async" style="display:block; width:100%; height:100%; object-fit:contain; object-position:center; cursor:zoom-in;">
-      </div>
-      <div class="ozonio-slide" data-slide="3" style="position:absolute; inset:0; opacity:0; transition:opacity 1s ease;">
-        <img src="assets/sobre/ozonio-foto-4.jpg" alt="Atendimento com vaporizador de ozônio na New House Barber" loading="lazy" decoding="async" style="display:block; width:100%; height:100%; object-fit:contain; object-position:center; cursor:zoom-in;">
-      </div>
-    </div>
-
-    <div class="sobre-text reveal" style="flex:1.1 1 440px; min-width:300px;">
-      <div style="font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#8C8C8C; margin-bottom:14px;">Experiência New House</div>
-      <h2 style="font-family:'Oswald',sans-serif; font-weight:600; font-size:clamp(28px,3.6vw,40px); line-height:1.14; letter-spacing:0.3px; color:#141414;">Vapor de Ozônio: cuidado que vai além da barba.</h2>
-      <p style="font-family:'Barlow',sans-serif; font-size:15px; color:#5A5A5A; margin-top:18px; line-height:1.7; max-width:460px;">Mais do que um acabamento impecável, uma experiência de cuidado para a barba e a pele. O tratamento com vapor de ozônio complementa o ritual de barbear, proporcionando uma sensação agradável de limpeza, conforto e relaxamento em um ambiente preparado para você.</p>
-
-      <div class="ozonio-beneficios" style="margin-top:30px; display:flex; flex-direction:column; gap:22px;">
-        <div class="ozonio-item">
-          <span class="ozonio-icone"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3c3.2 4.2 6 7.8 6 11.2A6 6 0 1112 8.2a6 6 0 11-6 6c0-3.4 2.8-7 6-11.2z"/></svg></span>
-          <div>
-            <div class="ozonio-item-titulo">Auxilia na limpeza da pele</div>
-            <div class="ozonio-item-desc">O vapor morno ajuda a amolecer os pelos e facilita a limpeza superficial da pele antes do barbear.</div>
-          </div>
-        </div>
-        <div class="ozonio-item">
-          <span class="ozonio-icone"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.4" stroke-linecap="round"><path d="M6 15c1.6-1.6 1.6-3.4 0-5M11 15c1.6-1.6 1.6-3.4 0-5M16 15c1.6-1.6 1.6-3.4 0-5"/></svg></span>
-          <div>
-            <div class="ozonio-item-titulo">Hidratação e conforto</div>
-            <div class="ozonio-item-desc">O vapor contribui para amolecer os pelos e deixar a preparação para o barbear mais confortável.</div>
-          </div>
-        </div>
-        <div class="ozonio-item">
-          <span class="ozonio-icone"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.4" stroke-linecap="round"><path d="M5 4v16M9 4v9M13 4v16M17 4v9M5 4h12"/></svg></span>
-          <div>
-            <div class="ozonio-item-titulo">Preparo para o barbear</div>
-            <div class="ozonio-item-desc">Ajuda a preparar a barba para o procedimento, facilitando o trabalho do profissional.</div>
-          </div>
-        </div>
-        <div class="ozonio-item">
-          <span class="ozonio-icone"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.4" stroke-linejoin="round"><path d="M4 12.5a8 8 0 0014.6 4.5A8.5 8.5 0 018 4.2 8 8 0 004 12.5z"/></svg></span>
-          <div>
-            <div class="ozonio-item-titulo">Sensação de relaxamento</div>
-            <div class="ozonio-item-desc">Transforma o momento do cuidado pessoal em uma experiência mais agradável e relaxante.</div>
-          </div>
-        </div>
-        <div class="ozonio-item">
-          <span class="ozonio-icone"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-width="1.2"/><path d="M12 8v8M8 12h8"/></svg></span>
-          <div>
-            <div class="ozonio-item-titulo">Complemento da rotina de cuidados</div>
-            <div class="ozonio-item-desc">Uma etapa adicional para quem valoriza atenção aos detalhes e um atendimento diferenciado.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div style="max-width:1180px; margin:0 auto; padding:52px 24px 0;">
-    <div class="ozonio-videos-row reveal">
-      <div class="ozonio-video-card"><video src="assets/sobre/experiencias-video-2.mp4" muted loop autoplay playsinline preload="auto"></video></div>
-      <div class="ozonio-video-card"><video src="assets/sobre/experiencias-video-3.mp4" muted loop autoplay playsinline preload="auto"></video></div>
-      <div class="ozonio-video-card"><video src="assets/sobre/experiencias-video-5.mp4" muted loop autoplay playsinline preload="auto"></video></div>
-    </div>
-  </div>
-
-  <div style="max-width:1180px; margin:0 auto; padding:46px 24px 64px; text-align:center;">
-    <div style="font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#8C8C8C;">New House Barber</div>
-    <div style="font-family:'Dancing Script',cursive; font-size:28px; color:#3A3A3A; margin-top:8px; line-height:1;">Sua barba merece esse cuidado.</div>
-  </div>
-  </section>
-
-  <div id="ozonio-lightbox" aria-hidden="true" style="position:fixed; inset:0; z-index:99998; background:rgba(10,10,16,0.92); display:none; align-items:center; justify-content:center; padding:28px; cursor:zoom-out;">
-    <img src="assets/sobre/vaporizador-ozonio.jpg" alt="Tratamento com vaporizador de ozônio para barba na New House Barber" style="display:block; max-width:92vw; max-height:92vh; width:auto; height:auto; object-fit:contain; box-shadow:0 30px 60px -20px rgba(0,0,0,.6);">
-  </div>
-
-  <script>
-    /* Vídeos da "Experiência New House" (tratamento com ozônio): silenciosos,
-       em loop, sem controles — apenas pré-visualização em movimento, como
-       conteúdo complementar à foto principal. Dispara o play via JS (mesmo
-       padrão já usado no vídeo ambiente de "A Experiência Fala Por Si"),
-       pois o atributo autoplay sozinho é pouco confiável. */
-    (function(){
-      document.querySelectorAll('.ozonio-video-card video').forEach(function(vid){
-        function tryPlay(){ var p = vid.play(); if(p && p.catch) p.catch(function(){}); }
-        if(vid.readyState >= 2){ tryPlay(); }
-        else { vid.addEventListener('canplay', tryPlay, { once:true }); }
-      });
-    })();
-  </script>
-
-  <script>
-    /* Carrossel da foto principal: a infografia do ozônio + as 3 fotos reais
-       do atendimento, trocando a cada 3s em loop contínuo (mesmo crossfade
-       por opacity já usado em outros carrosséis do site). pointer-events
-       garante que só a foto visível no momento responda ao clique. */
-    (function(){
-      var slides = document.querySelectorAll('.ozonio-slide');
-      if(!slides.length) return;
-      var current = 0;
-      function activate(i){
-        current = (i + slides.length) % slides.length;
-        slides.forEach(function(s){
-          var active = (+s.dataset.slide === current);
-          s.style.opacity = active ? '1' : '0';
-          s.style.pointerEvents = active ? 'auto' : 'none';
-        });
-      }
-      activate(0);
-      setInterval(function(){ activate(current + 1); }, 3000);
-    })();
-  </script>
-
-  <script>
-    /* Lightbox simples para ampliar a foto do carrossel ao clicar — sempre
-       amplia a foto que estiver visível no momento. Fecha ao clicar fora
-       da imagem ou com Esc. */
-    (function(){
-      var box = document.getElementById('ozonio-lightbox');
-      var boxImg = box ? box.querySelector('img') : null;
-      if(!box || !boxImg) return;
-      function open(src, alt){
-        boxImg.src = src;
-        boxImg.alt = alt;
-        box.style.display = 'flex';
-        box.setAttribute('aria-hidden','false');
-        document.body.style.overflow = 'hidden';
-      }
-      function close(){ box.style.display = 'none'; box.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
-      document.querySelectorAll('.ozonio-slide img').forEach(function(img){
-        img.addEventListener('click', function(){ open(img.src, img.alt); });
-      });
-      box.addEventListener('click', close);
-      document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
-    })();
-  </script>
-
-  <!-- ===== PACOTES ===== -->
-  <section id="pacotes" class="reveal" style="background:#F2F2F0; padding:64px 0 66px;">
-  <div style="max-width:1180px; margin:0 auto; padding:0 24px;">
-    <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:38px;">
-      <span style="height:1px; width:60px; background:#DADAD8;"></span>
-      <h2 style="font-family:'Oswald',sans-serif; font-weight:600; font-size:22px; letter-spacing:3px; text-transform:uppercase; color:#141414;">Nossos Pacotes</h2>
-      <span style="height:1px; width:60px; background:#DADAD8;"></span>
-    </div>
-    <div style="display:flex; justify-content:center;">
-      <div class="pacote-row" style="width:100%; max-width:820px; display:flex; flex-wrap:wrap; gap:22px; justify-content:center;">
-
-        <div class="pacote-card" style="flex:1 1 210px; min-width:200px; position:relative; background:#1C1C1E; border:1px solid #8A6A3D; opacity:0.88; padding:34px 26px 28px; display:flex; flex-direction:column;">
-          <div style="font-family:'Oswald',sans-serif; font-size:15px; letter-spacing:2px; text-transform:uppercase; color:#D9A468; text-align:center;">Pacote Bronze</div>
-          <div style="font-family:'Barlow',sans-serif; font-size:11.5px; color:#C9A87D; text-align:center; letter-spacing:0.5px; margin-top:10px;">em até 4x de</div>
-          <div class="pacote-preco-parcela" style="font-family:'Oswald',sans-serif; font-weight:700; font-size:44px; letter-spacing:0.5px; color:#D9A468; text-align:center; margin:2px 0 4px;">R$ 99,98</div>
-          <div style="font-family:'Barlow',sans-serif; font-size:11px; color:#C9A87D; text-align:center; opacity:0.75;">+ taxa da maquininha</div>
-          <div style="font-family:'Barlow',sans-serif; font-size:12.5px; color:#C9A87D; text-align:center; margin-bottom:16px;">ou R$ 399,90 à vista</div>
-          <div style="height:1px; background:rgba(217,164,104,.3); margin-bottom:18px;"></div>
-          <div style="flex:1;">
-            <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#C9A87D;"><span style="color:#D9A468; font-size:11px;">✓</span> 4 cortes com lavagem e hidratação</div>
-            <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#C9A87D;"><span style="color:#D9A468; font-size:11px;">✓</span> 4 barbas completas</div>
-            <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#C9A87D;"><span style="color:#D9A468; font-size:11px;">✓</span> Acabamento e toalha quente</div>
-          </div>
-          <a href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20pacote%20Bronze." target="_blank" rel="noopener" style="display:block; text-align:center; margin-top:22px; font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; padding:11px; background:#D9A468; color:#1C1C1E;">Agendar</a>
-        </div>
-
-        <div class="pacote-card" style="flex:1 1 210px; min-width:200px; position:relative; background:#1A1508; border:1px solid #C9A227; padding:34px 26px 28px; display:flex; flex-direction:column;">
-          <div style="position:absolute; top:0; left:50%; transform:translate(-50%,-50%); background:#C9A227; color:#1A1508; font-family:'Oswald',sans-serif; font-size:10px; font-weight:600; letter-spacing:1.6px; text-transform:uppercase; padding:5px 14px;">Mais Popular</div>
-          <div style="font-family:'Oswald',sans-serif; font-size:15px; letter-spacing:2px; text-transform:uppercase; color:#E9CE83; text-align:center;">Pacote Ouro</div>
-          <div style="font-family:'Barlow',sans-serif; font-size:11.5px; color:#D8C48F; text-align:center; letter-spacing:0.5px; margin-top:10px;">em até 4x de</div>
-          <div class="pacote-preco-parcela" style="font-family:'Oswald',sans-serif; font-weight:700; font-size:44px; letter-spacing:0.5px; color:#E9CE83; text-align:center; margin:2px 0 4px;">R$ 125,00</div>
-          <div style="font-family:'Barlow',sans-serif; font-size:11px; color:#D8C48F; text-align:center; opacity:0.75;">+ taxa da maquininha</div>
-          <div style="font-family:'Barlow',sans-serif; font-size:12.5px; color:#D8C48F; text-align:center; margin-bottom:16px;">ou R$ 500,00 à vista</div>
-          <div style="height:1px; background:rgba(201,162,39,.35); margin-bottom:18px;"></div>
-          <div style="flex:1;">
-            <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#D8C48F;"><span style="color:#C9A227; font-size:11px;">✓</span> 4 cortes com lavagem e hidratação</div>
-            <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#D8C48F;"><span style="color:#C9A227; font-size:11px;">✓</span> 4 barboterapias</div>
-            <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#D8C48F;"><span style="color:#C9A227; font-size:11px;">✓</span> 4 sobrancelhas</div>
-            <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#D8C48F;"><span style="color:#C9A227; font-size:11px;">✓</span> Brinde especial New House: Pomada</div>
-          </div>
-          <a href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20pacote%20Ouro." target="_blank" rel="noopener" style="display:block; text-align:center; margin-top:22px; font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; padding:11px; background:#C9A227; color:#1A1508;">Agendar</a>
-        </div>
-
-        <div class="pacote-card" style="flex:1 1 210px; min-width:200px; position:relative; background:#1A1A1C; border:1px solid #B8BCC2; opacity:0.88; padding:34px 26px 28px; display:flex; flex-direction:column;">
-          <div style="font-family:'Oswald',sans-serif; font-size:15px; letter-spacing:2px; text-transform:uppercase; color:#E4E7EC; text-align:center;">Pacote Prata</div>
-          <div style="font-family:'Barlow',sans-serif; font-size:11.5px; color:#C7CAD0; text-align:center; letter-spacing:0.5px; margin-top:10px;">em até 4x de</div>
-          <div class="pacote-preco-parcela" style="font-family:'Oswald',sans-serif; font-weight:700; font-size:44px; letter-spacing:0.5px; color:#E4E7EC; text-align:center; margin:2px 0 4px;">R$ 55,00</div>
-          <div style="font-family:'Barlow',sans-serif; font-size:11px; color:#C7CAD0; text-align:center; opacity:0.75;">+ taxa da maquininha</div>
-          <div style="font-family:'Barlow',sans-serif; font-size:12.5px; color:#C7CAD0; text-align:center; margin-bottom:16px;">ou R$ 220,00 à vista</div>
-          <div style="height:1px; background:rgba(184,188,194,.3); margin-bottom:18px;"></div>
-          <div style="flex:1;">
-            <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#C7CAD0;"><span style="color:#B8BCC2; font-size:11px;">✓</span> 4 cortes de cabelo</div>
-            <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#C7CAD0;"><span style="color:#B8BCC2; font-size:11px;">✓</span> Lavagem no lavatório</div>
-            <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#C7CAD0;"><span style="color:#B8BCC2; font-size:11px;">✓</span> Hidratação profunda</div>
-            <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#C7CAD0;"><span style="color:#B8BCC2; font-size:11px;">✓</span> Finalização com produtos</div>
-          </div>
-          <a href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20pacote%20Prata." target="_blank" rel="noopener" style="display:block; text-align:center; margin-top:22px; font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; padding:11px; background:#B8BCC2; color:#1A1A1C;">Agendar</a>
-        </div>
-
-      </div>
-    </div>
-
-    <div style="display:flex; align-items:baseline; justify-content:center; gap:12px; margin:56px 0 34px;">
-      <h3 style="font-family:'Oswald',sans-serif; font-weight:600; font-size:18px; letter-spacing:2.5px; text-transform:uppercase; color:#141414;">Pacotes Drive-Thru</h3>
-    </div>
-    <div class="drive-row" style="display:flex; flex-wrap:wrap; gap:22px;">
-      <div class="pacote-card" style="flex:1 1 210px; min-width:200px; background:#FFFFFF; border:1px solid #C9A227; padding:34px 26px 28px; display:flex; flex-direction:column;">
-        <div style="font-family:'Oswald',sans-serif; font-size:15px; letter-spacing:2px; text-transform:uppercase; color:#141414; text-align:center;">DRIVE HOUSE</div>
-        <div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:32px; color:#141414; text-align:center; margin:10px 0 20px;">R$ 299,90</div>
-        <div style="height:1px; background:#EDEDEB; margin-bottom:18px;"></div>
-        <div style="flex:1;">
-          <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#4A4A4A;"><span style="color:#141414; font-size:11px;">✓</span> 4 cortes de cabelo Drive-Thru</div>
-          <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#4A4A4A;"><span style="color:#141414; font-size:11px;">✓</span> 4 barbas Drive-Thru</div>
-          <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#4A4A4A;"><span style="color:#141414; font-size:11px;">✓</span> Técnica e padrão de qualidade New House</div>
-          <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#4A4A4A;"><span style="color:#141414; font-size:11px;">✓</span> Agilidade e praticidade</div>
-        </div>
-        <a href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20pacote%20Drive%20House." target="_blank" rel="noopener" style="display:block; text-align:center; margin-top:22px; font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; padding:11px; border:1px solid #141414; color:#141414;">Agendar</a>
-      </div>
-
-      <div class="pacote-card" style="flex:1 1 210px; min-width:200px; background:#FFFFFF; border:1px solid #C9A227; padding:34px 26px 28px; display:flex; flex-direction:column;">
-        <div style="font-family:'Oswald',sans-serif; font-size:15px; letter-spacing:2px; text-transform:uppercase; color:#141414; text-align:center;">DRIVE 4 CORTES</div>
-        <div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:32px; color:#141414; text-align:center; margin:10px 0 20px;">R$ 169,90</div>
-        <div style="height:1px; background:#EDEDEB; margin-bottom:18px;"></div>
-        <div style="flex:1;">
-          <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#4A4A4A;"><span style="color:#141414; font-size:11px;">✓</span> 4 cortes de cabelo Drive-Thru</div>
-          <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#4A4A4A;"><span style="color:#141414; font-size:11px;">✓</span> Técnica e padrão de qualidade New House</div>
-          <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#4A4A4A;"><span style="color:#141414; font-size:11px;">✓</span> Agilidade e praticidade</div>
-        </div>
-        <a href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20pacote%20Drive%204%20Cortes." target="_blank" rel="noopener" style="display:block; text-align:center; margin-top:22px; font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; padding:11px; border:1px solid #141414; color:#141414;">Agendar</a>
-      </div>
-
-      <div class="pacote-card" style="flex:1 1 210px; min-width:200px; background:#FFFFFF; border:1px solid #C9A227; padding:34px 26px 28px; display:flex; flex-direction:column;">
-        <div style="font-family:'Oswald',sans-serif; font-size:15px; letter-spacing:2px; text-transform:uppercase; color:#141414; text-align:center;">DRIVE 4 BARBAS</div>
-        <div style="font-family:'Oswald',sans-serif; font-weight:700; font-size:32px; color:#141414; text-align:center; margin:10px 0 20px;">R$ 139,90</div>
-        <div style="height:1px; background:#EDEDEB; margin-bottom:18px;"></div>
-        <div style="flex:1;">
-          <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#4A4A4A;"><span style="color:#141414; font-size:11px;">✓</span> 4 barbas Drive-Thru</div>
-          <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#4A4A4A;"><span style="color:#141414; font-size:11px;">✓</span> Técnica e padrão de qualidade New House</div>
-          <div style="display:flex; align-items:center; gap:9px; padding:5px 0; font-family:'Barlow',sans-serif; font-size:13px; color:#4A4A4A;"><span style="color:#141414; font-size:11px;">✓</span> Agilidade e praticidade</div>
-        </div>
-        <a href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20pacote%20Drive%204%20Barbas." target="_blank" rel="noopener" style="display:block; text-align:center; margin-top:22px; font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; padding:11px; border:1px solid #141414; color:#141414;">Agendar</a>
-      </div>
-    </div>
-  </div>
-  </section>
-
-  <!-- ===== PRODUTOS NEW HOUSE (vitrine) ===== -->
-  <section id="produtos" class="reveal" style="background:#F7F7F5; padding:72px 0 76px; border-top:1px solid #E4E4E2; border-bottom:1px solid #E4E4E2;">
-    <div style="max-width:1180px; margin:0 auto; padding:0 24px;">
-      <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:12px;">
-        <span style="height:1px; width:60px; background:#DADAD8;"></span>
-        <h2 style="font-family:'Oswald',sans-serif; font-weight:600; font-size:22px; letter-spacing:3px; text-transform:uppercase; color:#141414; text-align:center;">Produtos New House</h2>
-        <span style="height:1px; width:60px; background:#DADAD8;"></span>
-      </div>
-      <p style="font-family:'Barlow',sans-serif; font-size:15px; color:#6B6B6B; text-align:center; max-width:520px; margin:0 auto 42px;">Os produtos que fazem parte da experiência New House.</p>
-
-      <div class="produtos-grid">
-        <div class="produto-card reveal">
-          <div class="produto-photo"><img src="assets/produtos/yggi-leavein.jpg" alt="Leave-in, YGGI For Men" loading="lazy" decoding="async"></div>
-          <div class="produto-info">
-            <div class="produto-nome">Leave-in</div>
-            <div class="produto-marca">YGGI For Men</div>
-            <div class="produto-desc">Hidratação · Proteção térmica · Controle de frizz · 200ml</div>
-            <div class="produto-preco-cat">R$ 89,90</div>
-            <a href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Leave-in%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" class="produto-btn">Tenho interesse</a>
-          </div>
-        </div>
-        <div class="produto-card reveal">
-          <div class="produto-photo"><img src="assets/produtos/yggi-oleo-barber.jpg" alt="Óleo Barber, YGGI For Men" loading="lazy" decoding="async"></div>
-          <div class="produto-info">
-            <div class="produto-nome">Óleo Barber</div>
-            <div class="produto-marca">YGGI For Men</div>
-            <div class="produto-desc">Barba e cabelo · 30ml</div>
-            <div class="produto-preco-cat">R$ 49,90</div>
-            <a href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20%C3%93leo%20Barber%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" class="produto-btn">Tenho interesse</a>
-          </div>
-        </div>
-        <div class="produto-card reveal">
-          <div class="produto-photo"><img src="assets/produtos/yggi-balm-barber.jpg" alt="Balm Barber, YGGI For Men" loading="lazy" decoding="async"></div>
-          <div class="produto-info">
-            <div class="produto-nome">Balm Barber</div>
-            <div class="produto-marca">YGGI For Men</div>
-            <div class="produto-desc">Hidrata e perfuma · Disciplina, maciez, anti-frizz · 140ml</div>
-            <div class="produto-preco-cat">R$ 59,90</div>
-            <a href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Balm%20Barber%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" class="produto-btn">Tenho interesse</a>
-          </div>
-        </div>
-        <div class="produto-card reveal">
-          <div class="produto-photo"><img src="assets/produtos/yggi-pasta-neutra.jpg" alt="Pasta Neutra, YGGI For Men" loading="lazy" decoding="async"></div>
-          <div class="produto-info">
-            <div class="produto-nome">Pasta Neutra</div>
-            <div class="produto-marca">YGGI For Men</div>
-            <div class="produto-desc">Fixação · Modelagem · Brilho · Efeito úmido · 80g</div>
-            <div class="produto-preco-cat">R$ 49,90</div>
-            <a href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Pasta%20Neutra%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" class="produto-btn">Tenho interesse</a>
-          </div>
-        </div>
-        <div class="produto-card reveal">
-          <div class="produto-photo"><img src="assets/produtos/yggi-pasta-matte.jpg" alt="Pasta Matte, YGGI For Men" loading="lazy" decoding="async"></div>
-          <div class="produto-info">
-            <div class="produto-nome">Pasta Matte</div>
-            <div class="produto-marca">YGGI For Men</div>
-            <div class="produto-desc">Modelagem · Definição · Fixação · Efeito seco · 80g</div>
-            <div class="produto-preco-cat">R$ 49,90</div>
-            <a href="https://wa.me/5517997550146?text=Vim%20pelo%20site%20e%20tenho%20interesse%20no%20produto%20Pasta%20Matte%2C%20YGGI%20For%20Men." target="_blank" rel="noopener" class="produto-btn">Tenho interesse</a>
-          </div>
-        </div>
-      </div>
-
-      <div style="text-align:center; margin-top:44px;">
-        <a href="produtos.html" style="display:inline-flex; align-items:center; gap:10px; background:#141414; color:#FFFFFF; font-family:'Oswald',sans-serif; font-weight:600; font-size:14px; letter-spacing:1.5px; text-transform:uppercase; padding:16px 34px;">Ver Catálogo Completo <span>→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== ESCOLA DE BARBEIROS (apresentação / convite) ===== -->
-  <section id="escola" class="reveal" style="background:#FFFFFF; padding:72px 0 76px;">
-    <div style="max-width:1180px; margin:0 auto; padding:0 24px;">
-      <div class="escola-wrap">
-        <div class="escola-text">
-          <div style="font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:3px; text-transform:uppercase; margin-bottom:16px;"><span class="shimmer-text">Escola de Barbeiros</span></div>
-          <h2 style="font-family:'Oswald',sans-serif; font-weight:600; font-size:clamp(30px,4vw,44px); line-height:1.04; letter-spacing:0.5px; text-transform:uppercase; color:#141414;">Muito além<br><span style="color:#3A3A3A;">do corte.</span></h2>
-          <p style="font-family:'Barlow',sans-serif; font-size:16px; color:#5A5A5A; margin-top:20px; line-height:1.7; max-width:420px;">Uma formação para quem quer construir uma profissão, uma marca e um negócio.</p>
-          <div style="margin-top:32px;">
-            <a href="escola-de-barbeiros.html" style="display:inline-flex; align-items:center; gap:10px; background:#141414; color:#FFFFFF; font-family:'Oswald',sans-serif; font-weight:600; font-size:14px; letter-spacing:1.5px; text-transform:uppercase; padding:15px 28px;">Conheça a Escola de Barbeiros <span>→</span></a>
-          </div>
-        </div>
-        <div class="escola-media">
-          <div class="escola-photo">
-            <div class="escola-slide" data-i="0" style="opacity:1;">
-              <img src="assets/escola-1.jpg" alt="Aula da Escola de Barbeiros New House" loading="lazy" decoding="async">
-            </div>
-            <div class="escola-slide" data-i="1">
-              <img src="assets/escola-2.jpg" alt="Entrega de certificados da Escola de Barbeiros New House" loading="lazy" decoding="async">
-            </div>
-            <div class="escola-slide" data-i="2">
-              <img src="assets/escola-3.jpg" alt="Turma formada pela Escola de Barbeiros New House" loading="lazy" decoding="async">
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <script>
-    /* Carrossel automático das fotos da Escola (sem controles): troca a cada
-       3s com crossfade de 1s, em loop contínuo. Usa data-i próprio para não
-       herdar as regras do carrossel do hero. */
-    (function(){
-      var slides = document.querySelectorAll('.escola-slide');
-      if(slides.length < 2) return;
-      var current = 0, timer;
-      function show(i){
-        current = (i + slides.length) % slides.length;
-        slides.forEach(function(s){ s.style.opacity = (+s.dataset.i === current) ? '1' : '0'; });
-      }
-      function next(){ show(current + 1); }
-      function restart(){ clearInterval(timer); timer = setInterval(next, 3000); }
-      restart();
-    })();
-  </script>
-
-  <!-- ===== A EXPERIÊNCIA FALA POR SI (atendimento diferenciado) ===== -->
-  <section id="experiencia-real" class="reveal" style="background:#F7F7F5; padding:72px 0 76px;">
-    <div style="max-width:1180px; margin:0 auto; padding:0 24px;">
-      <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:12px;">
-        <span style="height:1px; width:60px; background:#DADAD8;"></span>
-        <h2 style="font-family:'Oswald',sans-serif; font-weight:600; font-size:22px; letter-spacing:3px; text-transform:uppercase; color:#141414; text-align:center;">A Experiência Fala Por Si</h2>
-        <span style="height:1px; width:60px; background:#DADAD8;"></span>
-      </div>
-      <p style="font-family:'Barlow',sans-serif; font-size:15px; color:#6B6B6B; text-align:center; max-width:520px; margin:0 auto 42px;">Mais que um corte: um atendimento pensado em cada detalhe, na voz de quem já viveu.</p>
-
-      <div class="exp-grid">
-        <div class="exp-card exp-depoimento reveal">
-          <div class="exp-media">
-            <video src="assets/experiencia/depoimento.mp4" poster="assets/experiencia/depoimento-poster.jpg" controls playsinline preload="metadata"></video>
-          </div>
-          <div class="exp-caption"><span>Ouça quem já viveu essa experiência.</span></div>
-        </div>
-        <div class="exp-card reveal">
-          <div class="exp-media">
-            <video src="assets/experiencia/ambiente.mp4" muted loop autoplay playsinline preload="auto"></video>
-          </div>
-          <div class="exp-caption"><span>O cuidado em cada detalhe.</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <script>
-    /* Vídeo de apoio (sem som) desta seção: inicia sozinho, em loop — mesmo
-       padrão (play() via JS) já usado nos outros vídeos/carrosséis do site.
-       O vídeo do depoimento (com áudio) NÃO é tocado por aqui: ele só
-       inicia quando o usuário clica em play nos controles nativos. */
-    (function(){
-      var amb = document.querySelector('.exp-card:not(.exp-depoimento) video');
-      if(!amb) return;
-      function tryPlay(){ var p = amb.play(); if(p && p.catch) p.catch(function(){}); }
-      if(amb.readyState >= 2){ tryPlay(); }
-      else { amb.addEventListener('canplay', tryPlay, { once:true }); }
-    })();
-  </script>
-
-  <!-- ===== FOOTER ===== -->
-  <footer id="contato" class="reveal" style="background:#F7F7F5; border-top:1px solid #E4E4E2; padding:56px 24px 26px;">
-    <div style="max-width:1180px; margin:0 auto; display:flex; flex-wrap:wrap; gap:48px;">
-      <div style="flex:1.6 1 300px; min-width:260px;">
-        <div style="font-family:'Oswald',sans-serif; font-weight:600; font-size:17px; letter-spacing:2px; color:#141414;">
-          <span>NEW HOUSE BARBER</span>
-        </div>
-        <p style="font-family:'Barlow',sans-serif; font-size:13px; color:#6B6B6B; margin-top:16px; line-height:1.7; max-width:280px;">Qualidade, estilo e cuidado em cada atendimento.<br />Mais do que um corte, uma experiência.</p>
-        <a href="https://www.instagram.com/barbernewhouse/" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:10px; margin-top:20px; font-family:'Barlow',sans-serif; font-size:13px; color:#4A4A4A;">
-          <span style="width:34px; height:34px; border:1px solid #DADAD8; border-radius:50%; display:flex; align-items:center; justify-content:center;">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="#141414" stroke="none"/></svg>
-          </span>
-          @barbernewhouse
-        </a>
-      </div>
-
-      <div style="flex:1 1 200px; min-width:180px;">
-        <div style="font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:#141414; margin-bottom:16px;">Contato</div>
-        <div style="font-family:'Barlow',sans-serif; font-size:13px; color:#5A5A5A; line-height:1.6; display:flex; flex-direction:column; gap:12px;">
-          <a href="tel:+5517997550146" style="display:flex; gap:9px;"><span style="color:#141414;">☎</span> +55 17 99755-0146</a>
-          <a href="https://maps.google.com/maps?cid=15978424668356322752" target="_blank" rel="noopener" style="display:flex; gap:9px; color:inherit;"><span style="color:#141414;">◍</span> Rua Oito, 430<br>Santa Fé do Sul - SP<br>15775-000, Brasil</a>
-        </div>
-      </div>
-
-      <div style="flex:1 1 200px; min-width:180px;">
-        <div style="font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:#141414; margin-bottom:16px;">Horário de Funcionamento</div>
-        <div style="font-family:'Barlow',sans-serif; font-size:13px; color:#5A5A5A; line-height:1.6; display:flex; flex-direction:column; gap:10px;">
-          <span style="display:flex; gap:9px;"><span style="color:#141414;">◷</span> Segunda a sexta: 08:00 às 19:00</span>
-          <span style="display:flex; gap:9px;"><span style="color:#141414;">◷</span> Sábado: 08:00 às 16:00</span>
-        </div>
-      </div>
-    </div>
-    <div style="max-width:1180px; margin:34px auto 0; border-top:1px solid #E4E4E2; padding-top:20px; text-align:center; font-family:'Barlow',sans-serif; font-size:12px; letter-spacing:0.5px; color:#8C8C8C;">
-      © 2026 NEW HOUSE BARBER. Todos os direitos reservados.
-    </div>
-  </footer>
-
+<section class="sec white hist" id="historia"><div class="wrap"><div class="rv"><h2 class="t">Corte, Barba<br>&amp; <em>Escola</em></h2><div class="risco"></div>
+<div class="redes"><a class="btn linha" href="https://www.instagram.com/barbernewhouse/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">photo_camera</span>Instagram</a><a class="btn linha" href="https://chat.whatsapp.com/LxnzJGMdPTo1pbNoj823ME" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">groups</span>Comunidade</a></div></div>
+<div class="rv"><p>A New House é barbearia e é escola. Na mesma casa onde você corta o cabelo, novos barbeiros aprendem a profissão, do degradê à gestão do próprio negócio.</p><p>Quem ensina precisa fazer bem feito todos os dias. Por isso cada atendimento segue o mesmo cuidado: ouvir o que você quer, preparar com calma e só liberar da cadeira quando o acabamento estiver no lugar.</p></div></div></section>
+</main>
+<footer class="pe" id="contato"><div class="wrap"><div class="pe-g">
+<div><span class="logo" style="display:block"><img src="assets/logo-natal.webp" alt="New House Barber"></span><p>Qualidade, estilo e cuidado em cada atendimento. Mais do que um corte, uma experiência.</p></div>
+<div><h3>Contato</h3><p>Rua Oito, 430<br>Santa Fé do Sul - SP</p><a href="tel:+5517997550146"><span class="ic" aria-hidden="true">call</span>(17) 99755-0146</a><br><a href="https://wa.me/5517997550146?text=Quero%20agendar%20um%20hor%C3%A1rio%2C%20vim%20pelo%20site." target="_blank" rel="noopener"><span class="ic" aria-hidden="true">chat</span>WhatsApp</a></div>
+<div><h3>Horários</h3><p>Segunda a sexta: 08:00 às 19:00<br>Sábado: 08:00 às 16:00</p></div></div>
+<p class="festas">Boas festas! A equipe New House Barber deseja a você e sua família um Natal de paz e um ótimo Ano Novo.</p>
+<div class="pe-b"><span>© 2026 New House Barber. Todos os direitos reservados.</span><a href="#topo">Voltar ao topo ↑</a></div></div></footer>
 <script>
-  (function(){
-    var els = document.querySelectorAll('.reveal');
-    function revealAll(){ els.forEach(function(el){ el.classList.add('is-visible'); }); }
-    if (typeof IntersectionObserver !== 'function') { revealAll(); return; }
-    var obs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){ e.target.classList.add('is-visible'); obs.unobserve(e.target); }
-      });
-    }, { threshold:0.12, rootMargin:'0px 0px -60px 0px' });
-    els.forEach(function(el){ obs.observe(el); });
-    // Safety net: some in-app/preview browsers run script but never fire
-    // intersection callbacks reliably, which would otherwise leave content
-    // stuck invisible forever. Force everything visible after a short delay.
-    setTimeout(revealAll, 2000);
-  })();
+(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// topo e menu
+const top=$('.top'),b=$('.burger'),m=$('#menu');
+const rola=()=>top.classList.toggle('on',scrollY>40);addEventListener('scroll',rola,{passive:true});rola();
+const abre=v=>{m.classList.toggle('on',v);top.classList.toggle('aberto',v);b.setAttribute('aria-expanded',v);b.setAttribute('aria-label',v?'Fechar menu':'Abrir menu');document.body.style.overflow=v?'hidden':''};
+b.onclick=()=>abre(!m.classList.contains('on'));m.onclick=e=>{if(e.target.closest('a'))abre(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')abre(false)});matchMedia('(min-width:801px)').onchange=()=>abre(false);
+// vídeo
+const filmes=$$('.filme');const som=(f,on)=>{const v=$('video',f),b=$('.som',f);v.muted=!on;$('.ic',b).textContent=on?'volume_up':'volume_off';$('b',b).textContent=on?'Desligar som':'Ativar som';b.setAttribute('aria-label',on?'Desligar som':'Ativar som')};
+filmes.forEach(f=>{const v=$('video',f);$('.som',f).onclick=()=>{const on=v.muted;filmes.forEach(g=>som(g,g===f&&on));if(on)v.currentTime=0;v.play()};if(calmo){v.removeAttribute('autoplay');v.pause();v.controls=true}});
+const vv=new IntersectionObserver(l=>l.forEach(e=>{const v=$('video',e.target);if(!e.isIntersecting)v.pause();else if(!calmo)v.play().catch(()=>{})}),{threshold:.2});filmes.forEach(f=>vv.observe(f));
+// carrosséis
+$$('[data-car]').forEach(c=>{const f=$$('.fotos img',c),t=$$('.minis button',c);let i=0,h=0;const vai=n=>{i=(n+f.length)%f.length;[f,t].forEach(l=>l.forEach((e,k)=>e.classList.toggle('on',k===i)))};
+$('.prev',c).onclick=()=>vai(i-1);$('.next',c).onclick=()=>vai(i+1);t.forEach((e,k)=>e.onclick=()=>vai(k));
+let x=0;c.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});c.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)vai(i+(d<0?1:-1))});
+c.onmouseenter=c.onfocusin=()=>h=1;c.onmouseleave=()=>h=0;if(!calmo)setInterval(()=>h||vai(i+1),+c.dataset.car||4500)});
+// galeria: passa sozinha a cada 3 segundos
+{const g=$('.gal'),q=$('.fila',g);let ocupado=0,h=0,rel;
+const passo=()=>q.children[1].offsetLeft-q.children[0].offsetLeft;
+const anda=async d=>{if(ocupado)return;ocupado=1;const w=passo();if(d<0)q.prepend(q.lastElementChild);
+if(!calmo)await q.animate(d>0?[{transform:'none'},{transform:`translateX(${-w}px)`}]:[{transform:`translateX(${-w}px)`},{transform:'none'}],{duration:600,easing:'cubic-bezier(.4,0,.2,1)'}).finished.catch(()=>{});
+if(d>0)q.append(q.firstElementChild);ocupado=0};
+const liga=()=>{clearInterval(rel);if(!calmo)rel=setInterval(()=>h||document.hidden||anda(1),3000)};liga();
+const vai=d=>{anda(d);liga()};$('.prev',g).onclick=()=>vai(-1);$('.next',g).onclick=()=>vai(1);
+let x=0;g.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});g.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)vai(d<0?1:-1)});
+g.addEventListener('focusin',e=>h=e.target.matches(':focus-visible'));g.addEventListener('focusout',()=>h=0)}
+// esteira
+const p=$('.pausa');if(calmo)p.hidden=true;p.onclick=()=>{const q=$('.esteira').classList.toggle('parada');p.textContent=q?'Retomar movimento':'Pausar movimento'};
+// natal: a faixa troca sozinha em 25/12 e some depois de 06/01
+{const d=new Date().toLocaleDateString('sv',{timeZone:'America/Sao_Paulo'}),a=$('.aviso');
+if(d>'2027-01-06')a.hidden=true,a.style.display='none';else if(d>='2026-12-25')$('span',a).textContent='Comece 2027 com o visual em dia.';
+new IntersectionObserver(([e])=>$('.luzes').classList.toggle('fora',!e.isIntersecting),{rootMargin:'-150px 0px 0px 0px'}).observe($('.hero'));
+const c=$('.neve'),x=c.getContext('2d');let W,H,fl=[],id=0,ant=0;
+const mede=()=>{const k=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*k;c.height=H*k;x.setTransform(k,0,0,k,0,0);const n=W<700?40:90;
+fl=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2,v:14+Math.random()*26,f:Math.random()*6.3,o:.2+Math.random()*.45}))};
+const cai=t=>{const s=Math.min((t-ant)/1000,.05);ant=t;x.clearRect(0,0,W,H);x.fillStyle='#fff';
+for(const p of fl){p.y+=p.v*s;p.f+=s*.8;if(p.y>H+4){p.y=-4;p.x=Math.random()*W}x.globalAlpha=p.o;x.beginPath();x.arc(p.x+Math.sin(p.f)*10,p.y,p.r,0,6.3);x.fill()}id=requestAnimationFrame(cai)};
+if(!calmo){mede();new ResizeObserver(()=>{if(c.clientWidth!==W||c.clientHeight!==H)mede()}).observe(c);new IntersectionObserver(([e])=>{cancelAnimationFrame(id);if(e.isIntersecting){ant=performance.now();id=requestAnimationFrame(cai)}}).observe(c)}}
+// entrada
+const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(e=>io.observe(e));
+})();
 </script>
-<script>
-  (function(){
-    // Smooth-scroll for in-page menu/CTA links, animated manually with
-    // requestAnimationFrame instead of the browser's native
-    // `scroll-behavior:smooth`. The native version applies to (and can
-    // interfere with) ALL scrolling, including the user's own mouse-wheel and
-    // touch input, which is what was causing the page to freeze up. This
-    // version only ever touches the scroll position for these specific
-    // link clicks, so normal user scrolling is always 100% native and free.
-    function easeInOutQuad(t){ return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2) / 2; }
-    function smoothScrollTo(targetY, duration){
-      var startY = window.pageYOffset;
-      var diff = targetY - startY;
-      var startTime = null;
-      function step(timestamp){
-        if (startTime === null) startTime = timestamp;
-        var progress = Math.min((timestamp - startTime) / duration, 1);
-        window.scrollTo(0, startY + diff * easeInOutQuad(progress));
-        if (progress < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-    document.querySelectorAll('a[href^="#"]').forEach(function(link){
-      var href = link.getAttribute('href');
-      if (!href || href.length < 2) return;
-      var target;
-      try { target = document.querySelector(href); } catch (err) { return; }
-      if (!target) return;
-      link.addEventListener('click', function(e){
-        e.preventDefault();
-        var y = target.getBoundingClientRect().top + window.pageYOffset;
-        smoothScrollTo(y, 600);
-      });
-    });
-  })();
-</script>
-<script>
-  /* Transição de página (cortina) entre Home e Escola de Barbeiros. */
-  (function(){
-    var html = document.documentElement;
-    var ov = document.querySelector('.pt-overlay');
-    if(!ov) return;
-    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // ENTRADA: se chegamos cobertos, sobe a cortina revelando a página.
-    function reveal(){
-      if(!html.classList.contains('pt-cover')) return;
-      ov.classList.add('pt-animate');
-      void ov.offsetWidth;                 // reflow p/ garantir a transição
-      html.classList.remove('pt-cover');
-      html.classList.add('pt-reveal');
-    }
-    if(html.classList.contains('pt-cover')){
-      setTimeout(reveal, 30);
-      window.addEventListener('load', function(){ setTimeout(reveal, 20); });
-      // segurança: nunca deixa a cortina presa (ex.: aba em segundo plano)
-      setTimeout(function(){ html.classList.remove('pt-cover'); }, 1200);
-    }
-    try{ sessionStorage.removeItem('pt-nav'); }catch(e){}
-
-    // bfcache (voltar/avançar): nunca deixa a cortina presa cobrindo.
-    window.addEventListener('pageshow', function(e){
-      if(e.persisted){ html.classList.remove('pt-cover'); ov.classList.remove('pt-animate'); }
-    });
-
-    if(reduce) return; // sem animação → navegação normal
-
-    // SAÍDA: cobre a tela antes de ir para a outra página interna (.html).
-    document.addEventListener('click', function(e){
-      var a = e.target && e.target.closest ? e.target.closest('a') : null;
-      if(!a) return;
-      if(a.target==='_blank' || a.hasAttribute('download')) return;
-      if(e.defaultPrevented || e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      var href = a.getAttribute('href') || '';
-      if(!href || href.charAt(0)==='#') return;              // âncora na mesma página
-      if(/^(https?:|mailto:|tel:)/i.test(href)) return;      // externos / protocolos
-      if(!/\.html(\?|#|$)/i.test(href)) return;              // só páginas internas .html
-      e.preventDefault();
-      try{ sessionStorage.setItem('pt-nav','1'); }catch(err){}
-      ov.classList.remove('pt-animate');
-      html.classList.remove('pt-reveal');
-      void ov.offsetWidth;                                   // reflow: cortina na base
-      ov.classList.add('pt-animate');
-      setTimeout(function(){ html.classList.add('pt-cover'); }, 10);
-      var navigated = false;
-      var go = function(){ if(navigated) return; navigated = true; window.location.href = href; };
-      ov.addEventListener('transitionend', go, { once:true });
-      setTimeout(go, 700);
-    }, false);
-  })();
-</script>
-
-</div>
 </body>
 </html>
